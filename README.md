@@ -13,7 +13,19 @@ desde un USB sin tocar la PC y se instala desde el mismo USB.
 - **Requisitos:** PC de 64 bits, 4 GB de memoria y 15 GB de disco. Arranca en
   equipos con BIOS y con UEFI, incluido Secure Boot
 
-## Construir la imagen
+## Descargar la imagen
+
+GitHub la construye sola cada vez que cambia la receta:
+
+1. Iniciar sesión en GitHub y abrir la pestaña **Actions** de este repositorio.
+2. Entrar en la última ejecución de **Construir ISO** con tilde verde.
+3. Abajo de todo, en **Artifacts**, descargar `brisa-iso`.
+4. Descomprimir el `.zip`: adentro está el archivo `.iso`.
+
+Cada descarga se conserva 14 días. Si venció, se vuelve a generar con
+**Re-run all jobs** (hasta 30 días después) o con cualquier cambio en la receta.
+
+## Construir la imagen a mano
 
 Hace falta Ubuntu o Debian (puede ser una máquina virtual), internet y unos
 15 GB libres.
