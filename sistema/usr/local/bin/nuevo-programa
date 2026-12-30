@@ -1,0 +1,80 @@
+#!/usr/bin/python3 -I
+"""Pregunta nombre y lenguaje, crea el programa en Documentos/Programas y lo abre."""
+import os
+import re
+import subprocess
+import unicodedata
+
+import gi
+
+gi.require_version("Gtk", "3.0")
+from gi.repository import GLib, Gtk  # noqa: E402
+
+EJEMPLO_PYTHON = '''# Presioná F5 para ejecutar este programa.
+nombre = input("¿Cómo te llamás? ")
+print(f"¡Hola, {nombre}!")
+'''
+
+
+def nombre_valido(texto):
+    """Convierte "Mi Programa" en "mi_programa", que aceptan los dos lenguajes."""
+    texto = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode()
+    texto = re.sub(r"[^a-z0-9]+", "_", texto.lower()).strip("_")
+    return texto if not texto[:1].isdigit() else "p_" + texto
+
+
+def crear(texto, lenguaje):
+    nombre = nombre_valido(texto)
+    if not nombre:
+        raise ValueError("Escribí un nombre con letras o números.")
+    documentos = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DOCUMENTS)
+    base = os.path.join(documentos or os.path.expanduser("~"), "Programas")
+    carpeta = os.path.join(base, nombre)
+    if os.path.exists(carpeta):
+        raise ValueError(f"Ya existe un programa llamado «{nombre}».")
+    os.makedirs(base, exist_ok=True)
+    if lenguaje == "blood":
+        r = subprocess.run(["blood", "new", nombre], cwd=base, capture_output=True, text=True)
+        if r.returncode:
+            detalle = (r.stderr or r.stdout).strip()
+            if "reserved" in detalle:
+                detalle = f"Blood no permite usar «{nombre}» como nombre. Elegí otro."
+            raise ValueError(detalle)
+        return os.path.join(carpeta, "main.blood")
+    os.mkdir(carpeta)
+    archivo = os.path.join(carpeta, "main.py")
+    with open(archivo, "w", encoding="utf-8") as f:
+        f.write(EJEMPLO_PYTHON)
+    return archivo
+
+
+def main():
+    dialogo = Gtk.Dialog(title="Nuevo programa")
+    dialogo.set_icon_name("applications-development")
+    dialogo.set_position(Gtk.WindowPosition.CENTER)
+    dialogo.add_button("Cancelar", Gtk.ResponseType.CANCEL)
+    dialogo.add_button("Crear", Gtk.ResponseType.OK)
+    dialogo.set_default_response(Gtk.ResponseType.OK)
+    caja = dialogo.get_content_area()
+    caja.set_spacing(10)
+    caja.set_border_width(16)
+    entrada = Gtk.Entry(activates_default=True, width_chars=32)
+    python = Gtk.RadioButton.new_with_label(None, "Python: estable, ideal para empezar")
+    blood = Gtk.RadioButton.new_with_label_from_widget(python, "Blood: experimental, cambia seguido")
+    for w in (Gtk.Label(label="Nombre del programa", xalign=0), entrada, python, blood):
+        caja.add(w)
+    dialogo.show_all()
+    while dialogo.run() == Gtk.ResponseType.OK:
+        try:
+            archivo = crear(entrada.get_text(), "blood" if blood.get_active() else "python")
+        except (OSError, ValueError) as e:
+            aviso = Gtk.MessageDialog(transient_for=dialogo, modal=True, buttons=Gtk.ButtonsType.OK,
+                                      message_type=Gtk.MessageType.WARNING, text=str(e))
+            aviso.run()
+            aviso.destroy()
+            continue
+        os.execvp("geany", ["geany", archivo])
+
+
+if __name__ == "__main__":
+    main()

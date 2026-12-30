@@ -8,6 +8,9 @@ Después de cualquier cambio se regenera solo la parte afectada:
 | Navegador | `config/sistema.conf` | borrar `trabajo/raiz` y construir todo |
 | Agregar programas | `config/paquetes/30-programas.txt` | `paquetes personalizar iso` |
 | Quitar programas | `config/paquetes/` | borrar `trabajo/raiz` y construir todo |
+| Versión de Blood | `config/sistema.conf` (versión y suma SHA-256) | `paquetes personalizar iso` |
+| Editor y herramientas para programar | `config/paquetes/35-programacion.txt` y `sistema/usr/share/geany/` | `paquetes personalizar iso` |
+| Uso de memoria | `sistema/etc/systemd/zram-generator.conf`, `sistema/etc/sysctl.d/60-memoria.conf` y `sistema/etc/default/earlyoom` | `personalizar iso` |
 | Colores, logo, fondo y botones de ventana | `herramientas/generar-aspecto.py` | `personalizar iso` |
 | Íconos del dock | `sistema/etc/skel/.config/plank/` y `sistema/usr/share/glib-2.0/schemas/` | `personalizar iso` |
 | Barra superior, atajos, ventanas | `sistema/etc/xdg/xdg-escritorio/xfce4/` | `personalizar iso` |
@@ -20,6 +23,16 @@ Por ejemplo:
 ```bash
 sudo ./construir.sh personalizar iso
 ```
+
+## Cómo funciona con poca memoria
+
+1. **Memoria comprimida (zram):** lo que no se usa se comprime dentro de la RAM.
+2. **Archivo de intercambio de 2 GB:** el instalador lo crea en el disco para lo
+   que no entra ni comprimido.
+3. **earlyoom:** si igual se agota todo, cierra el programa que más ocupa antes de
+   que la PC se cuelgue. Lo que ese programa no haya guardado se pierde.
+
+La sesión desde el USB solo tiene el primer y el tercer punto.
 
 ## Cómo está organizado
 

@@ -4,6 +4,7 @@
 # Uso: herramientas/probar.sh [--uefi] [--disco] [imagen.iso]
 #   --uefi    arranca en modo UEFI (por defecto, BIOS)
 #   --disco   arranca lo ya instalado en el disco virtual, sin la ISO
+# Para probar con poca memoria: MEMORIA=1024 herramientas/probar.sh
 # Requiere: sudo apt install qemu-system-x86 qemu-utils ovmf
 
 set -euo pipefail
@@ -21,7 +22,7 @@ done
 mkdir -p "$(dirname "$disco")"
 [ -e "$disco" ] || qemu-img create -q -f qcow2 "$disco" 25G
 
-op=(-m 4096 -smp 2 -vga virtio -usb -device usb-tablet -nic user,model=virtio
+op=(-m "${MEMORIA:-4096}" -smp 2 -vga virtio -usb -device usb-tablet -nic user,model=virtio
     -drive "file=$disco,if=virtio" -audiodev none,id=a -device intel-hda -device "hda-duplex,audiodev=a")
 [ -w /dev/kvm ] && op+=(-enable-kvm -cpu host) || op+=(-cpu Nehalem)
 if [ $uefi = 1 ]; then

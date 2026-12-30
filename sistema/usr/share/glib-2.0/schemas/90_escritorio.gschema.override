@@ -5,7 +5,7 @@ zoom-enabled=true
 zoom-percent=130
 hide-mode='window-dodge'
 show-dock-item=false
-dock-items=['archivos.dockitem', 'navegador.dockitem', 'documentos.dockitem', 'fotos.dockitem', 'videos.dockitem', 'tienda.dockitem', 'ajustes.dockitem', 'papelera.dockitem']
+dock-items=['archivos.dockitem', 'navegador.dockitem', 'documentos.dockitem', 'fotos.dockitem', 'videos.dockitem', 'programar.dockitem', 'tienda.dockitem', 'ajustes.dockitem', 'papelera.dockitem']
 
 [org.gnome.desktop.interface]
 gtk-theme='Orchis-Light-Compact'

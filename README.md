@@ -7,9 +7,11 @@ desde un USB sin tocar la PC y se instala desde el mismo USB.
 - **Escritorio:** Xfce, con barra arriba, dock abajo y botones de ventana a la izquierda
 - **Incluye:** Firefox, documentos y planillas (LibreOffice), PDF, fotos, videos,
   impresoras, escáner y tienda de programas
+- **Para programar:** editor Geany con Python y [Blood](https://github.com/anomalyco/blood)
 - **Se cuida solo:** actualizaciones de seguridad automáticas y firewall activado
-- **Requisitos:** PC de 64 bits, 4 GB de memoria y 15 GB de disco. Arranca en
-  equipos con BIOS y con UEFI, incluido Secure Boot
+- **Requisitos:** PC de 64 bits, 1 GB de memoria (4 GB para usar cómodo Firefox
+  o LibreOffice) y 15 GB de disco. Arranca en equipos con BIOS y con UEFI,
+  incluido Secure Boot
 
 ## Descargar la imagen
 
@@ -50,6 +52,22 @@ sudo herramientas/probar.sh
 
 También se puede abrir la ISO en VirtualBox: tipo Linux, Ubuntu de 64 bits,
 4 GB de memoria.
+
+## Programar
+
+Abrí **Nuevo programa** desde el menú, elegí un nombre y el lenguaje. Se crea en
+`Documentos/Programas` y se abre en el editor:
+
+| Tecla | Qué hace |
+|---|---|
+| F5 | Ejecuta el programa |
+| F8 | Comprueba si tiene errores |
+| F9 | Corre las pruebas (Blood) |
+
+- **Python** es estable y funciona en cualquier PC.
+- **Blood** es experimental: sus autores avisan que cambia sin mantener
+  compatibilidad y que no es para producción. Necesita un procesador con AVX2
+  (la mayoría de los fabricados desde 2013-2015).
 
 ## Pasarla a un USB
 

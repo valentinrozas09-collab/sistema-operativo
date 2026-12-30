@@ -95,6 +95,8 @@ renombrar io.github.celluloid_player.Celluloid "Videos y música"
 renombrar org.gnome.Software "Tienda"
 renombrar xfce-settings-manager "Ajustes"
 renombrar galculator "Calculadora"
+renombrar geany "Programar"
+sed -i "s/^Icon=.*/Icon=applications-development/" "$propios/geany.desktop"
 renombrar atril "Lector de PDF"
 renombrar org.xfce.mousepad "Bloc de notas"
 renombrar libreoffice-startcenter "Documentos"
@@ -105,6 +107,11 @@ renombrar org.gnome.FileRoller "Archivos comprimidos"
 renombrar simple-scan "Escáner"
 renombrar xfce4-taskmanager "Administrador de tareas"
 renombrar xfce4-screenshooter "Captura de pantalla"
+
+# --- Programación ---
+# Blood busca estos programas por su nombre sin versión
+for h in clang ld.lld wasm-ld; do ln -sf "/usr/lib/llvm-22/bin/$h" "/usr/local/bin/$h"; done
+update-mime-database /usr/share/mime
 
 # --- Mantenimiento automático ---
 cat > /etc/apt/apt.conf.d/20auto-upgrades <<FIN

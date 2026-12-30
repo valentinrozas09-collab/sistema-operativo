@@ -133,7 +133,23 @@ FIN
     # shellcheck disable=SC2046
     dentro apt-get -y install $(lista_paquetes)
     navegador
+    blood
     dentro apt-get clean
+}
+
+blood() {
+    local destino="$RAIZ/opt/blood" paquete="$TRABAJO/blood-$BLOOD_VERSION.tar.gz"
+    [ "$(cat "$destino/.archive-sha256" 2>/dev/null)" != "$BLOOD_SHA256" ] || return 0
+    curl -fsSL --retry 3 -o "$paquete" \
+        "https://github.com/anomalyco/blood/releases/download/v$BLOOD_VERSION/blood-$BLOOD_VERSION-linux-x86_64.tar.gz"
+    echo "$BLOOD_SHA256  $paquete" | sha256sum --check --quiet ||
+        error "la descarga de Blood no coincide con BLOOD_SHA256."
+    rm -rf "$destino"
+    mkdir -p "$destino"
+    # Conserva las fechas: Blood las usa para saber si su biblioteca cambió
+    tar -xzf "$paquete" -C "$destino" --no-same-owner
+    echo "$BLOOD_SHA256" > "$destino/.archive-sha256"
+    rm -f "$paquete"
 }
 
 navegador() {
@@ -164,6 +180,13 @@ FIN
             cat > "$RAIZ/usr/lib/firefox/defaults/pref/sistema.js" <<FIN
 pref("intl.locale.requested", "");
 pref("browser.shell.checkDefaultBrowser", false);
+// Menos memoria: un proceso por sitio (no por pestaña), sin procesos de reserva,
+// y si falta memoria descarga las pestañas que no se están mirando
+pref("dom.ipc.processCount", 4);
+pref("dom.ipc.processCount.webIsolated", 1);
+pref("dom.ipc.processPrelaunch.enabled", false);
+pref("browser.sessionhistory.max_total_viewers", 2);
+pref("browser.tabs.unloadOnLowMemory", true);
 FIN
             ;;
         *) error "NAVEGADOR=\"$NAVEGADOR\" no es válido (epiphany o firefox)." ;;

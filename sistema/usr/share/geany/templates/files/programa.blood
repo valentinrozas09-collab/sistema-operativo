@@ -1,0 +1,4 @@
+// Presioná F5 para ejecutar este programa.
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("¡Hola!\n")?
+}
