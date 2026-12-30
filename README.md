@@ -1,9 +1,7 @@
-# Brisa
+# Argentum
 
 Sistema operativo liviano y fácil de usar para la casa, en español. Se prueba
 desde un USB sin tocar la PC y se instala desde el mismo USB.
-
-*"Brisa" es un nombre provisorio: se cambia en `config/brisa.conf`.*
 
 - **Base:** Ubuntu 26.04 LTS, sin snaps
 - **Escritorio:** Xfce, con barra arriba, dock abajo y botones de ventana a la izquierda
