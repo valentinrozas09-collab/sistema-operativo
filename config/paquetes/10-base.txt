@@ -17,6 +17,7 @@ tzdata
 ca-certificates
 curl
 nano
+ncurses-bin
 less
 bash-completion
 command-not-found
