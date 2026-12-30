@@ -1,0 +1,68 @@
+# Servidor gráfico
+xserver-xorg-core
+xserver-xorg-input-libinput
+xserver-xorg-video-all
+xinit
+x11-xserver-utils
+libgl1-mesa-dri
+mesa-vulkan-drivers
+
+# Escritorio Xfce
+xfce4-session
+xfce4-settings
+xfce4-panel
+xfwm4
+xfdesktop4
+xfce4-notifyd
+xfce4-power-manager
+xfce4-power-manager-plugins
+xfce4-pulseaudio-plugin
+xfce4-whiskermenu-plugin
+xfce4-screensaver
+xfce4-screenshooter
+xfce4-taskmanager
+xfce4-terminal
+plank
+libglib2.0-bin
+xdg-user-dirs
+xdg-utils
+xdg-desktop-portal-gtk
+xdg-desktop-portal-xapp
+gnome-keyring
+libpam-gnome-keyring
+mate-polkit
+
+# Ingreso
+lightdm
+slick-greeter
+
+# Archivos y dispositivos
+thunar
+thunar-volman
+thunar-archive-plugin
+gvfs
+gvfs-backends
+gvfs-fuse
+tumbler
+ffmpegthumbnailer
+udisks2
+
+# Red, Bluetooth y sonido
+network-manager
+network-manager-applet
+wpasupplicant
+wireless-regdb
+blueman
+pipewire-audio
+wireplumber
+pavucontrol
+libspa-0.2-bluetooth
+
+# Aspecto
+orchis-gtk-theme
+papirus-icon-theme
+bibata-cursor-theme
+fonts-inter
+fonts-noto-core
+fonts-noto-color-emoji
+fonts-liberation

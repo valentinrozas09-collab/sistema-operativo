@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Instalar @NOMBRE@
+Comment=Instala el sistema en el disco de esta PC
+Exec=/usr/local/bin/instalar-sistema
+Icon=system-software-install
+Terminal=false
+StartupNotify=true
+Categories=System;

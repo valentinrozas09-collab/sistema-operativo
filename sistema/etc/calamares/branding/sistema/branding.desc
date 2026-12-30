@@ -1,0 +1,28 @@
+---
+componentName: sistema
+welcomeStyleCalamares: false
+welcomeExpandingLogo: false
+windowExpanding: normal
+windowSize: 900px,600px
+windowPlacement: center
+strings:
+  productName: "@NOMBRE@"
+  shortProductName: "@NOMBRE@"
+  version: "@VERSION@"
+  shortVersion: "@VERSION@"
+  versionedName: "@NOMBRE@ @VERSION@"
+  shortVersionedName: "@NOMBRE@ @VERSION@"
+  # Se mantiene "Ubuntu" porque de este nombre dependen las actualizaciones
+  # del arranque firmado (carpeta EFI/ubuntu)
+  bootloaderEntryName: "Ubuntu"
+images:
+  productLogo: "logo.png"
+  productIcon: "logo.png"
+  productWelcome: "logo.png"
+style:
+  SidebarBackground: "#1f4f78"
+  SidebarText: "#ffffff"
+  SidebarTextCurrent: "#1f4f78"
+  SidebarBackgroundCurrent: "#ffffff"
+slideshow: "show.qml"
+slideshowAPI: 1

@@ -1,0 +1,3 @@
+# Hace que la configuración propia tenga prioridad sobre la de los paquetes
+XDG_CONFIG_DIRS="/etc/xdg/xdg-escritorio:${XDG_CONFIG_DIRS:-/etc/xdg}"
+export XDG_CONFIG_DIRS
