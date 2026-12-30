@@ -55,6 +55,9 @@ chmod 600 /etc/netplan/01-network-manager-all.yaml
 # nada elegido, así que apuntarla a la nuestra sirve para cualquier pantalla.
 mkdir -p /usr/share/xfce4/backdrops
 ln -sf "/usr/share/backgrounds/$ID/fondo.png" /usr/share/xfce4/backdrops/xubuntu-wallpaper.png
+# La pantalla de bloqueo no usa la misma: toma la original de Xfce.
+desviar /usr/share/backgrounds/xfce/xfce-x.svg
+ln -sf "/usr/share/backgrounds/$ID/fondo.png" /usr/share/backgrounds/xfce/xfce-x.svg
 
 # --- Pantalla de arranque ---
 tema=/usr/share/plymouth/themes/spinner
