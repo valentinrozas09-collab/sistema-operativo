@@ -8,4 +8,11 @@
       <property name="&lt;Super&gt;l" type="string" value="xflock4"/>
     </property>
   </property>
+  <property name="xfwm4" type="empty">
+    <property name="default" type="empty">
+      <!-- Los que trae Xfce apuntan a una función que ya no existe -->
+      <property name="&lt;Primary&gt;&lt;Shift&gt;&lt;Alt&gt;Left" type="string" value="move_window_left_workspace_key"/>
+      <property name="&lt;Primary&gt;&lt;Shift&gt;&lt;Alt&gt;Right" type="string" value="move_window_right_workspace_key"/>
+    </property>
+  </property>
 </channel>

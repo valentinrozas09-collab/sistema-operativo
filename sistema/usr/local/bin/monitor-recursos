@@ -21,7 +21,7 @@ ESCRITORIO = {
     "pipewire-pulse", "wireplumber", "nm-applet", "blueman-applet", "blueman-tray",
     "obexd", "applet.py", "dconf-service", "gnome-keyring-daemon", "ssh-agent", "gpg-agent",
     "polkit-mate-authentication-agent-1", "at-spi-bus-launcher", "at-spi2-registryd",
-    "gnome-software", "sesion-en-vivo", "monitor-recursos",
+    "gnome-software", "mpris-proxy", "sesion-en-vivo", "monitor-recursos",
 }
 PREFIJOS_ESCRITORIO = ("gvfs", "xdg-", "tumbler", "glycin", "bwrap")
 ALIAS = {"soffice.bin": "libreoffice", "oosplash": "libreoffice", "firefox-bin": "firefox"}
@@ -256,7 +256,10 @@ class Monitor(Gtk.ApplicationWindow):
             g["pids"][pid] = (inicio, padre)
         self.grupos = grupos
         for clave in set(self.filas) - set(grupos):
+            era_el_elegido = clave == self.elegido()
             self.lista.remove(self.filas.pop(clave))
+            if era_el_elegido:  # si no, quedaría elegido el siguiente y se podría cerrar sin querer
+                self.seleccion.unselect_all()
         for clave, g in grupos.items():
             datos = (min(100, 100 * g["cpu"] / lapso), g["kb"])
             if clave in self.filas:

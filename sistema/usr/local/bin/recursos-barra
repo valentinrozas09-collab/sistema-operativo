@@ -42,6 +42,6 @@ printf "<txt><span font_features='tnum'>"
 dato 'CPU ' "$cpu" % 95
 dato '   RAM ' "$mem" % 90
 [ -n "$temp" ] && dato '   ' "$temp" °C 85
-printf '</span></txt><txtclick>monitor-recursos</txtclick>'
+printf '   </span></txt><txtclick>monitor-recursos</txtclick>'
 printf '<tool>Procesador: %s %%\nMemoria: %s de %s MB\nTemperatura: %s\nClic para ver el detalle</tool>\n' \
     "$cpu" "$((usada / 1024))" "$((mem_total / 1024))" "${temp:-sin sensor}${temp:+ °C}"

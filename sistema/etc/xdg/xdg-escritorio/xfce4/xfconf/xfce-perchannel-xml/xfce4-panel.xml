@@ -81,7 +81,7 @@
     <!-- Escritorios: un botón numerado por cada uno -->
     <property name="plugin-8" type="string" value="pager">
       <property name="miniature-view" type="bool" value="false"/>
-      <property name="numbering" type="bool" value="true"/>
+      <property name="numbering" type="bool" value="false"/>
       <property name="workspace-scrolling" type="bool" value="false"/>
     </property>
     <!-- Procesador, memoria y temperatura; un clic abre el monitor -->
