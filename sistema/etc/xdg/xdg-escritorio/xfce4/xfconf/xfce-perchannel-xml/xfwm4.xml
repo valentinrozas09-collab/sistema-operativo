@@ -10,7 +10,13 @@
     <property name="show_dock_shadow" type="bool" value="false"/>
     <property name="tile_on_move" type="bool" value="true"/>
     <property name="snap_to_border" type="bool" value="true"/>
-    <property name="workspace_count" type="int" value="1"/>
+    <property name="workspace_count" type="int" value="4"/>
+    <property name="workspace_names" type="array">
+      <value type="string" value="Escritorio 1"/>
+      <value type="string" value="Escritorio 2"/>
+      <value type="string" value="Escritorio 3"/>
+      <value type="string" value="Escritorio 4"/>
+    </property>
     <property name="wrap_windows" type="bool" value="false"/>
     <property name="wrap_workspaces" type="bool" value="false"/>
     <property name="scroll_workspaces" type="bool" value="false"/>

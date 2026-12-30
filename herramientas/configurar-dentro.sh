@@ -75,7 +75,7 @@ mkdir -p "$propios"
 for a in calamares plank blueman-adapters thunar-bulk-rename thunar-settings \
     thunar-volman-settings xfce4-file-manager xfce4-mail-reader xfce4-web-browser \
     xfce4-terminal-emulator xfce4-settings-editor xfce-wmtweaks-settings \
-    xfce-workspaces-settings org.xfce.mousepad-settings xfce4-terminal-settings \
+    org.xfce.mousepad-settings xfce4-terminal-settings \
     panel-preferences python3.14 org.gnome.gThumb.Import libreoffice-xsltfilter; do
     [ -e "/usr/share/applications/$a.desktop" ] || continue
     awk '/^\[Desktop Entry\]/{print; print "NoDisplay=true"; next} !/^NoDisplay=/' \
@@ -97,6 +97,7 @@ renombrar org.gnome.gThumb "Fotos"
 renombrar io.github.celluloid_player.Celluloid "Videos y música"
 renombrar org.gnome.Software "Tienda"
 renombrar xfce-settings-manager "Ajustes"
+renombrar xfce-workspaces-settings "Escritorios"
 renombrar galculator "Calculadora"
 renombrar geany "Programar"
 sed -i "s/^Icon=.*/Icon=applications-development/" "$propios/geany.desktop"

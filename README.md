@@ -69,6 +69,27 @@ Abrí **Nuevo programa** desde el menú, elegí un nombre y el lenguaje. Se crea
   compatibilidad y que no es para producción. Necesita un procesador con AVX2
   (la mayoría de los fabricados desde 2013-2015).
 
+## Escritorios
+
+Hay cuatro, para separar las ventanas por tema. Se eligen con los números de la
+barra de arriba o con el teclado:
+
+| Teclas | Qué hace |
+|---|---|
+| Ctrl + Alt + ← o → | Cambia de escritorio |
+| Ctrl + Alt + Shift + ← o → | Lleva la ventana actual al de al lado |
+
+La cantidad se cambia en **Ajustes → Escritorios**.
+
+## Ver el uso del equipo
+
+La barra de arriba muestra procesador, memoria y temperatura; se ponen en rojo
+al llegar al límite. Con un clic se abre el **Monitor del sistema**, que suma
+internet, batería y los programas abiertos, con un botón para cerrarlos.
+
+La temperatura depende de que la PC tenga un sensor compatible. En una máquina
+virtual no aparece.
+
 ## Pasarla a un USB
 
 Con [balenaEtcher](https://etcher.balena.io) o Rufus (en modo "imagen DD").

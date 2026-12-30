@@ -1,0 +1,336 @@
+#!/usr/bin/python3 -I
+"""Ventana con el uso del equipo y los programas que más consumen."""
+import os
+import signal
+import sys
+import time
+
+import gi
+
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gio, GLib, Gtk  # noqa: E402
+
+CADA = 2  # segundos entre lecturas
+SENSORES = (("coretemp", "k10temp", "zenpower", "cpu_thermal"), ("acpitz",))
+SISTEMA = "Sistema y escritorio"
+# Procesos propios que forman el escritorio: cerrarlos lo rompería.
+ESCRITORIO = {
+    "systemd", "(sd-pam)", "dbus-daemon", "dbus-broker", "xfce4-session", "xfce4-panel",
+    "xfce4-notifyd", "xfce4-power-manager", "xfce4-screensaver", "wrapper-2.0", "xfwm4",
+    "xfdesktop", "xfsettingsd", "xfconfd", "plank", "bamfdaemon", "pipewire",
+    "pipewire-pulse", "wireplumber", "nm-applet", "blueman-applet", "blueman-tray",
+    "obexd", "applet.py", "dconf-service", "gnome-keyring-daemon", "ssh-agent", "gpg-agent",
+    "polkit-mate-authentication-agent-1", "at-spi-bus-launcher", "at-spi2-registryd",
+    "gnome-software", "sesion-en-vivo", "monitor-recursos",
+}
+PREFIJOS_ESCRITORIO = ("gvfs", "xdg-", "tumbler", "glycin", "bwrap")
+ALIAS = {"soffice.bin": "libreoffice", "oosplash": "libreoffice", "firefox-bin": "firefox"}
+
+
+def leer(ruta):
+    try:
+        with open(ruta, encoding="utf-8", errors="replace") as f:
+            return f.read().strip()
+    except OSError:
+        return ""
+
+
+def entero(ruta):
+    try:
+        return int(leer(ruta))
+    except ValueError:
+        return None
+
+
+def tamano(kb):
+    return f"{kb / 1048576:.1f} GB".replace(".", ",") if kb >= 1048576 else f"{kb // 1024} MB"
+
+
+# --- Lecturas del equipo ---
+
+def procesador():
+    v = [int(x) for x in leer("/proc/stat").split("\n", 1)[0].split()[1:9]]
+    return sum(v), v[3] + v[4]
+
+
+def memoria():
+    return {c: int(v.split()[0]) for c, _, v in
+            (r.partition(":") for r in leer("/proc/meminfo").splitlines())}
+
+
+def temperatura():
+    base = "/sys/class/hwmon"
+    chips = {c: leer(f"{base}/{c}/name") for c in sorted(os.listdir(base))} if os.path.isdir(base) else {}
+    for tipos in SENSORES:
+        for chip, nombre in chips.items():
+            if nombre in tipos:
+                for a in sorted(os.listdir(f"{base}/{chip}")):
+                    if a.startswith("temp") and a.endswith("_input"):
+                        grados = entero(f"{base}/{chip}/{a}")
+                        if grados and grados > 0:
+                            return grados // 1000
+    return None
+
+
+def red():
+    """Bytes recibidos y enviados por las placas reales (sin redes virtuales)."""
+    baja = sube = 0
+    for placa in os.listdir("/sys/class/net"):
+        ruta = f"/sys/class/net/{placa}"
+        if os.path.exists(f"{ruta}/device"):
+            baja += entero(f"{ruta}/statistics/rx_bytes") or 0
+            sube += entero(f"{ruta}/statistics/tx_bytes") or 0
+    return baja, sube
+
+
+def bateria():
+    """(porcentaje, texto) o None si el equipo no tiene batería."""
+    base = "/sys/class/power_supply"
+    for b in sorted(os.listdir(base)) if os.path.isdir(base) else []:
+        r = f"{base}/{b}"
+        # Las de mouse y teclado inalámbricos dicen "Device"
+        if leer(f"{r}/type") != "Battery" or leer(f"{r}/scope") == "Device":
+            continue
+        carga = entero(f"{r}/capacity")
+        if carga is None:
+            continue
+        estado = leer(f"{r}/status")
+        texto = {"Charging": "cargando", "Discharging": "en uso", "Full": "completa",
+                 "Not charging": "enchufada"}.get(estado, "")
+        for ahora, tope, ritmo in (("energy_now", "energy_full", "power_now"),
+                                   ("charge_now", "charge_full", "current_now")):
+            n, t, p = (entero(f"{r}/{x}") for x in (ahora, tope, ritmo))
+            if n is None or not p:
+                continue
+            falta = {"Discharging": n, "Charging": (t or n) - n}.get(estado)
+            if falta:
+                minutos = int(60 * falta / abs(p))
+                fin = "restantes" if estado == "Discharging" else "para completar"
+                texto += f", {minutos // 60} h {minutos % 60:02} min {fin}"
+            break
+        return carga, f"{carga} %" + (f" ({texto})" if texto else "")
+    return None
+
+
+def procesos():
+    """{pid: (inicio, padre, propio, nombre, memoria en KB, tiempo de procesador)}"""
+    yo, res = os.getuid(), {}
+    for pid in os.listdir("/proc"):
+        if not pid.isdigit():
+            continue
+        stat, estado = leer(f"/proc/{pid}/stat"), leer(f"/proc/{pid}/status")
+        if not stat or "RssAnon:" not in estado:  # terminó, o es parte del núcleo
+            continue
+        datos = {c: v.split() for c, _, v in (r.partition(":") for r in estado.splitlines())}
+        campos = stat.rpartition(")")[2].split()
+        # Memoria propia, incluida la que está comprimida o en el disco
+        kb = int(datos["RssAnon"][0]) + int(datos["VmSwap"][0])
+        res[int(pid)] = (int(campos[19]), int(campos[1]), int(datos["Uid"][0]) == yo,
+                         nombre_proceso(pid, stat), kb, int(campos[11]) + int(campos[12]))
+    return res
+
+
+def nombre_proceso(pid, stat):
+    try:
+        nombre = os.path.basename(os.readlink(f"/proc/{pid}/exe").removesuffix(" (deleted)"))
+    except OSError:
+        return stat[stat.index("(") + 1:stat.rindex(")")]
+    if nombre.startswith("python3"):  # interesa el programa, no el intérprete
+        for arg in leer(f"/proc/{pid}/cmdline").split("\0")[1:]:
+            if arg and not arg.startswith("-"):
+                return os.path.basename(arg)
+    return ALIAS.get(nombre, nombre)
+
+
+def es_escritorio(nombre):
+    return nombre in ESCRITORIO or nombre.startswith(PREFIJOS_ESCRITORIO)
+
+
+# --- Ventana ---
+
+class Monitor(Gtk.ApplicationWindow):
+    def __init__(self, app):
+        super().__init__(application=app, title="Monitor del sistema", icon_name="utilities-system-monitor")
+        self.set_default_size(560, 600)
+        self.set_position(Gtk.WindowPosition.CENTER)
+        caja = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, border_width=16)
+        self.add(caja)
+
+        tabla = Gtk.Grid(column_spacing=14, row_spacing=10)
+        caja.add(tabla)
+        self.medidas = {}
+        for fila, (clave, nombre, con_barra) in enumerate((
+                ("cpu", "Procesador", True), ("mem", "Memoria", True), ("temp", "Temperatura", True),
+                ("red", "Internet", False), ("bat", "Batería", True))):
+            etiqueta = Gtk.Label(label=nombre, xalign=0)
+            barra = Gtk.ProgressBar(valign=Gtk.Align.CENTER, hexpand=True) if con_barra else None
+            valor = Gtk.Label(xalign=0 if not con_barra else 1)
+            tabla.attach(etiqueta, 0, fila, 1, 1)
+            if barra:
+                tabla.attach(barra, 1, fila, 1, 1)
+            tabla.attach(valor, 2 if barra else 1, fila, 1 if barra else 2, 1)
+            self.medidas[clave] = (etiqueta, barra, valor)
+
+        caja.add(Gtk.Label(label="Programas abiertos", xalign=0, margin_top=6))
+        # clave, ícono, nombre, procesador, memoria
+        self.lista = Gtk.ListStore(str, Gio.Icon, str, float, int)
+        self.lista.set_sort_column_id(4, Gtk.SortType.DESCENDING)
+        self.filas = {}
+        vista = Gtk.TreeView(model=self.lista, enable_search=False)
+        col = Gtk.TreeViewColumn("Programa")
+        col.set_expand(True)
+        col.set_sort_column_id(2)
+        icono, texto = Gtk.CellRendererPixbuf(stock_size=Gtk.IconSize.LARGE_TOOLBAR), Gtk.CellRendererText()
+        col.pack_start(icono, False)
+        col.pack_start(texto, True)
+        col.add_attribute(icono, "gicon", 1)
+        col.add_attribute(texto, "text", 2)
+        vista.append_column(col)
+        for titulo, n, formato in (("Procesador", 3, lambda v: f"{v:.0f} %"), ("Memoria", 4, tamano)):
+            celda = Gtk.CellRendererText(xalign=1)
+            col = Gtk.TreeViewColumn(titulo, celda)
+            col.set_sort_column_id(n)
+            col.set_cell_data_func(celda, lambda _c, c, m, i, d: c.set_property("text", d[1](m[i][d[0]])),
+                                   (n, formato))
+            vista.append_column(col)
+        marco = Gtk.ScrolledWindow(vexpand=True, shadow_type=Gtk.ShadowType.IN,
+                                   hscrollbar_policy=Gtk.PolicyType.NEVER)
+        marco.add(vista)
+        caja.add(marco)
+
+        self.boton = Gtk.Button(label="Cerrar programa", halign=Gtk.Align.END, sensitive=False)
+        self.boton.connect("clicked", self.pedir_cierre)
+        caja.add(self.boton)
+        self.seleccion = vista.get_selection()
+        self.seleccion.connect("changed", self.al_elegir)
+
+        self.apps = {}
+        for a in sorted(Gio.AppInfo.get_all(), key=lambda a: not a.should_show()):
+            self.apps.setdefault(os.path.basename(a.get_executable() or ""), a)
+        self.previo, self.grupos = None, {}
+        self.actualizar()
+        GLib.timeout_add(400, lambda: self.actualizar() and False)  # primera diferencia, enseguida
+        GLib.timeout_add_seconds(CADA, self.actualizar)
+        caja.show_all()
+        self.seleccion.unselect_all()
+
+    def mostrar(self, clave, fraccion, texto, visible=True):
+        etiqueta, barra, valor = self.medidas[clave]
+        for w in (etiqueta, barra, valor):
+            if w:
+                w.set_no_show_all(not visible)
+                w.set_visible(visible)
+        if barra:
+            barra.set_fraction(max(0, min(1, fraccion)))
+        valor.set_text(texto)
+
+    def actualizar(self):
+        ahora = (time.monotonic(), procesador(), red(), procesos())
+        t0, (total0, ocioso0), red0, proc0 = self.previo or ahora
+        self.previo = ahora
+        t, (total, ocioso), red1, proc = ahora
+        lapso = max(1, total - total0)
+
+        cpu = 1 - (ocioso - ocioso0) / lapso if total > total0 else 0
+        self.mostrar("cpu", cpu, f"{cpu * 100:.0f} %")
+        m = memoria()
+        usada, cambio = m["MemTotal"] - m["MemAvailable"], m["SwapTotal"] - m["SwapFree"]
+        texto = f"{tamano(usada)} de {tamano(m['MemTotal'])}"
+        self.mostrar("mem", usada / m["MemTotal"], texto)
+        self.medidas["mem"][2].set_tooltip_text(f"Además, {tamano(cambio)} comprimidos o en el disco")
+        temp = temperatura()
+        self.mostrar("temp", (temp or 0) / 100, f"{temp} °C" if temp else "Este equipo no la informa")
+        baja, sube = ((b - a) / 1024 / max(0.1, t - t0) for a, b in zip(red0, red1))
+        self.mostrar("red", 0, "Baja {}/s     Sube {}/s".format(*(
+            f"{v / 1024:.1f} MB".replace(".", ",") if v >= 1024 else f"{v:.0f} KB" for v in (baja, sube))))
+        bat = bateria()
+        self.mostrar("bat", bat[0] / 100 if bat else 0, bat[1] if bat else "", visible=bool(bat))
+
+        grupos = {}
+        for pid, (inicio, padre, propio, nombre, kb, uso) in proc.items():
+            clave = nombre if propio and not es_escritorio(nombre) else SISTEMA
+            g = grupos.setdefault(clave, {"kb": 0, "cpu": 0, "pids": {}})
+            antes = proc0.get(pid)
+            g["kb"] += kb
+            g["cpu"] += max(0, uso - antes[5]) if antes and antes[0] == inicio else 0
+            g["pids"][pid] = (inicio, padre)
+        self.grupos = grupos
+        for clave in set(self.filas) - set(grupos):
+            self.lista.remove(self.filas.pop(clave))
+        for clave, g in grupos.items():
+            datos = (min(100, 100 * g["cpu"] / lapso), g["kb"])
+            if clave in self.filas:
+                self.lista.set(self.filas[clave], (3, 4), datos)
+            else:
+                self.filas[clave] = self.lista.append((clave, self.icono(clave), self.nombre(clave), *datos))
+        return True
+
+    def nombre(self, clave):
+        if clave == "libreoffice":
+            return "LibreOffice"
+        return self.apps[clave].get_display_name() if clave in self.apps else clave
+
+    def icono(self, clave):
+        icono = self.apps[clave].get_icon() if clave in self.apps else None
+        return icono or Gio.ThemedIcon.new(
+            "computer" if clave == SISTEMA else "application-x-executable")
+
+    def elegido(self):
+        modelo, it = self.seleccion.get_selected()
+        return modelo[it][0] if it else None
+
+    def al_elegir(self, _):
+        self.boton.set_sensitive(self.elegido() not in (None, SISTEMA))
+
+    def preguntar(self, titulo, detalle, accion):
+        d = Gtk.MessageDialog(transient_for=self, modal=True, message_type=Gtk.MessageType.WARNING, text=titulo)
+        d.format_secondary_text(detalle)
+        d.add_button("Cancelar", Gtk.ResponseType.CANCEL)
+        d.add_button(accion, Gtk.ResponseType.OK).get_style_context().add_class("destructive-action")
+        d.set_default_response(Gtk.ResponseType.CANCEL)
+        respuesta = d.run()
+        d.destroy()
+        return respuesta == Gtk.ResponseType.OK
+
+    def pedir_cierre(self, _):
+        clave = self.elegido()
+        if clave in (None, SISTEMA) or not self.preguntar(
+                f"¿Cerrar {self.nombre(clave)}?", "Se pierde lo que no hayas guardado.", "Cerrar programa"):
+            return
+        # Se avisa al proceso principal de cada programa, que cierra a los suyos
+        pids = self.grupos.get(clave, {}).get("pids", {})
+        enviar({p: d for p, d in pids.items() if d[1] not in pids}, signal.SIGTERM)
+        GLib.timeout_add_seconds(8, self.comprobar_cierre, clave, pids)
+
+    def comprobar_cierre(self, clave, pids):
+        if vivos(pids) and self.preguntar(
+                f"{self.nombre(clave)} no se cerró",
+                "Puede estar esperando una respuesta tuya en su ventana, o haber dejado de responder.",
+                "Forzar cierre"):
+            enviar(pids, signal.SIGKILL)
+        return False
+
+
+def vivos(pids):
+    """Los que siguen siendo el mismo proceso: Linux reutiliza los números."""
+    actuales = procesos()
+    return [p for p, d in pids.items() if p in actuales and actuales[p][0] == d[0]]
+
+
+def enviar(pids, senal):
+    for pid in vivos(pids):
+        try:
+            os.kill(pid, senal)
+        except ProcessLookupError:
+            pass
+
+
+def activar(app):
+    ventana = app.get_active_window() or Monitor(app)
+    ventana.present()
+
+
+if __name__ == "__main__":
+    aplicacion = Gtk.Application(application_id="local.monitor.recursos")
+    aplicacion.connect("activate", activar)
+    sys.exit(aplicacion.run())

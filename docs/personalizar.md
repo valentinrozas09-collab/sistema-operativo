@@ -14,6 +14,8 @@ Después de cualquier cambio se regenera solo la parte afectada:
 | Colores, logo, fondo y botones de ventana | `herramientas/generar-aspecto.py` | `personalizar iso` |
 | Íconos del dock | `sistema/etc/skel/.config/plank/` y `sistema/usr/share/glib-2.0/schemas/` | `personalizar iso` |
 | Barra superior, atajos, ventanas | `sistema/etc/xdg/xdg-escritorio/xfce4/` | `personalizar iso` |
+| Cantidad de escritorios | `workspace_count` en `sistema/etc/xdg/xdg-escritorio/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml` | `personalizar iso` |
+| Indicador de la barra y monitor | `sistema/usr/local/bin/recursos-barra` y `monitor-recursos` | `personalizar iso` |
 | Nombres en el menú y programas ocultos | `herramientas/configurar-dentro.sh` | `personalizar iso` |
 | Pasos del instalador | `sistema/etc/calamares/` | `personalizar iso` |
 | Menú de arranque del USB | `config/grub-iso.cfg` | `iso` |
