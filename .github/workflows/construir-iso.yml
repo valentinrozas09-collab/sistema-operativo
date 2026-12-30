@@ -48,7 +48,7 @@ jobs:
 
       - uses: actions/upload-artifact@v6
         with:
-          name: brisa-iso
+          name: argentum-iso
           path: salida/
           if-no-files-found: error
           retention-days: 14

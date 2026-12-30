@@ -14,8 +14,8 @@
 set -euo pipefail
 
 AQUI="$(cd "$(dirname "$0")" && pwd)"
-# shellcheck source=config/brisa.conf
-. "$AQUI/config/brisa.conf"
+# shellcheck source=config/sistema.conf
+. "$AQUI/config/sistema.conf"
 
 TRABAJO="${TRABAJO:-$AQUI/trabajo}"
 SALIDA="${SALIDA:-$AQUI/salida}"
@@ -113,7 +113,7 @@ Pin: release *
 Pin-Priority: -1
 FIN
     # Solo lo indispensable de cada programa, también en el sistema final
-    echo 'APT::Install-Recommends "false";' > "$RAIZ/etc/apt/apt.conf.d/90brisa"
+    echo 'APT::Install-Recommends "false";' > "$RAIZ/etc/apt/apt.conf.d/90sistema"
 
     # Archivos que ningún equipo hogareño usa (unos 500 MB)
     cat > "$RAIZ/etc/dpkg/dpkg.cfg.d/90livianos" <<FIN

@@ -17,7 +17,7 @@ GitHub la construye sola cada vez que cambia la receta:
 
 1. Iniciar sesión en GitHub y abrir la pestaña **Actions** de este repositorio.
 2. Entrar en la última ejecución de **Construir ISO** con tilde verde.
-3. Abajo de todo, en **Artifacts**, descargar `brisa-iso`.
+3. Abajo de todo, en **Artifacts**, descargar `argentum-iso`.
 4. Descomprimir el `.zip`: adentro está el archivo `.iso`.
 
 Cada descarga se conserva 14 días. Si venció, se vuelve a generar con

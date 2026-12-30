@@ -4,8 +4,8 @@ Después de cualquier cambio se regenera solo la parte afectada:
 
 | Qué querés cambiar | Dónde | Qué ejecutar |
 |---|---|---|
-| Nombre, versión, idioma, zona horaria, teclado | `config/brisa.conf` | `personalizar iso` |
-| Navegador | `config/brisa.conf` | borrar `trabajo/raiz` y construir todo |
+| Nombre, versión, idioma, zona horaria, teclado | `config/sistema.conf` | `personalizar iso` |
+| Navegador | `config/sistema.conf` | borrar `trabajo/raiz` y construir todo |
 | Agregar programas | `config/paquetes/30-programas.txt` | `paquetes personalizar iso` |
 | Quitar programas | `config/paquetes/` | borrar `trabajo/raiz` y construir todo |
 | Colores, logo, fondo y botones de ventana | `herramientas/generar-aspecto.py` | `personalizar iso` |
@@ -24,7 +24,7 @@ sudo ./construir.sh personalizar iso
 ## Cómo está organizado
 
 - `sistema/` se copia tal cual sobre la raíz del sistema. Los textos `@NOMBRE@`,
-  `@ID@`, etc. se reemplazan por los valores de `config/brisa.conf`.
+  `@ID@`, etc. se reemplazan por los valores de `config/sistema.conf`.
 - `herramientas/configurar-dentro.sh` hace lo que no se puede resolver copiando
   archivos (activar servicios, generar idiomas, identidad del sistema).
 - `trabajo/` y `salida/` se generan y no se guardan en el repositorio.
@@ -34,4 +34,4 @@ sudo ./construir.sh personalizar iso
 La base es Ubuntu. Para uso propio no hay restricciones, pero "Ubuntu" es marca
 registrada de Canonical: antes de publicar la imagen hay que revisar su política
 de propiedad intelectual. También conviene verificar que el nombre elegido no
-esté registrado; "Brisa" es provisorio y no se verificó.
+esté registrado; "Argentum" no se verificó.
