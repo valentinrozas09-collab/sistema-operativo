@@ -4,7 +4,8 @@ Después de cualquier cambio se regenera solo la parte afectada:
 
 | Qué querés cambiar | Dónde | Qué ejecutar |
 |---|---|---|
-| Nombre, versión, idioma, zona horaria, teclado, navegador | `config/brisa.conf` | `personalizar iso` |
+| Nombre, versión, idioma, zona horaria, teclado | `config/brisa.conf` | `personalizar iso` |
+| Navegador | `config/brisa.conf` | borrar `trabajo/raiz` y construir todo |
 | Agregar programas | `config/paquetes/30-programas.txt` | `paquetes personalizar iso` |
 | Quitar programas | `config/paquetes/` | borrar `trabajo/raiz` y construir todo |
 | Colores, logo, fondo y botones de ventana | `herramientas/generar-aspecto.py` | `personalizar iso` |

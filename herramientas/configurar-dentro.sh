@@ -112,6 +112,15 @@ APT::Periodic::Update-Package-Lists "1";
 APT::Periodic::Unattended-Upgrade "1";
 APT::Periodic::AutocleanInterval "7";
 FIN
+# La configuración de Ubuntu arma los orígenes con el nombre del sistema y, al
+# llamarse distinto, no encontraría ninguna actualización. Se indican a mano.
+cat > /etc/apt/apt.conf.d/52origenes <<FIN
+Unattended-Upgrade::Origins-Pattern {
+    "origin=Ubuntu,archive=$codigo-security";
+    "origin=Ubuntu,archive=$codigo-updates";
+    "site=packages.mozilla.org";
+};
+FIN
 sed -i 's/^ENABLED=no/ENABLED=yes/' /etc/ufw/ufw.conf
 systemctl enable NetworkManager lightdm ufw systemd-resolved systemd-timesyncd \
     cups.socket fstrim.timer >/dev/null 2>&1

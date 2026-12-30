@@ -7,7 +7,7 @@ desde un USB sin tocar la PC y se instala desde el mismo USB.
 
 - **Base:** Ubuntu 26.04 LTS, sin snaps
 - **Escritorio:** Xfce, con barra arriba, dock abajo y botones de ventana a la izquierda
-- **Incluye:** navegador, documentos y planillas (LibreOffice), PDF, fotos, videos,
+- **Incluye:** Firefox, documentos y planillas (LibreOffice), PDF, fotos, videos,
   impresoras, escáner y tienda de programas
 - **Se cuida solo:** actualizaciones de seguridad automáticas y firewall activado
 - **Requisitos:** PC de 64 bits, 4 GB de memoria y 15 GB de disco. Arranca en
@@ -19,7 +19,7 @@ Hace falta Ubuntu o Debian (puede ser una máquina virtual), internet y unos
 15 GB libres.
 
 ```bash
-sudo apt install debootstrap squashfs-tools xorriso dosfstools mtools curl
+sudo apt install debootstrap squashfs-tools xorriso dosfstools mtools curl gpg
 ```
 
 ```bash

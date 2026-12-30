@@ -1,0 +1,19 @@
+[Default Applications]
+text/html=@NAVEGADOR_ESCRITORIO@
+x-scheme-handler/http=@NAVEGADOR_ESCRITORIO@
+x-scheme-handler/https=@NAVEGADOR_ESCRITORIO@
+application/pdf=atril.desktop
+text/plain=org.xfce.mousepad.desktop
+inode/directory=thunar.desktop
+image/jpeg=org.gnome.gThumb.desktop
+image/png=org.gnome.gThumb.desktop
+image/webp=org.gnome.gThumb.desktop
+image/gif=org.gnome.gThumb.desktop
+video/mp4=io.github.celluloid_player.Celluloid.desktop
+video/x-matroska=io.github.celluloid_player.Celluloid.desktop
+video/webm=io.github.celluloid_player.Celluloid.desktop
+video/quicktime=io.github.celluloid_player.Celluloid.desktop
+audio/mpeg=io.github.celluloid_player.Celluloid.desktop
+audio/ogg=io.github.celluloid_player.Celluloid.desktop
+audio/flac=io.github.celluloid_player.Celluloid.desktop
+audio/x-wav=io.github.celluloid_player.Celluloid.desktop

@@ -21,17 +21,20 @@ TRABAJO="${TRABAJO:-$AQUI/trabajo}"
 SALIDA="${SALIDA:-$AQUI/salida}"
 RAIZ="$TRABAJO/raiz"
 
+# Huella publicada por Mozilla en su guía de instalación para Debian y Ubuntu
+HUELLA_MOZILLA="35BAA0B33E9EB396F59CA838C0BA5CE6DC6315A3"
+
 aviso() { printf '\n\033[1;34m==> %s\033[0m\n' "$*"; }
 error() { printf '\033[1;31mError: %s\033[0m\n' "$*" >&2; exit 1; }
 
 [ "$(id -u)" = 0 ] || error "hay que ejecutarlo como administrador (sudo)."
 
 falta=""
-for h in debootstrap mksquashfs xorriso mkfs.vfat mcopy curl; do
+for h in debootstrap mksquashfs xorriso mkfs.vfat mcopy curl gpg; do
     command -v "$h" >/dev/null || falta="$falta $h"
 done
 [ -z "$falta" ] || error "faltan herramientas:$falta
-Instalalas con: sudo apt install debootstrap squashfs-tools xorriso dosfstools mtools curl"
+Instalalas con: sudo apt install debootstrap squashfs-tools xorriso dosfstools mtools curl gpg"
 
 # --- Entrar y salir del sistema en construcción ------------------------------
 
@@ -57,8 +60,17 @@ desmontar() {
 trap desmontar EXIT
 
 dentro() {
+    local extra=()
+    # Si esta máquina sale a internet por un proxy, se usa también adentro.
+    # El certificado va a /run, que es temporal: no queda en el sistema final.
+    [ -z "${https_proxy:-}" ] || extra+=("https_proxy=$https_proxy")
+    if [ -n "${SSL_CERT_FILE:-}" ] && mountpoint -q "$RAIZ/run"; then
+        cp -L "$SSL_CERT_FILE" "$RAIZ/run/certificados.crt"
+        echo 'Acquire::https::CaInfo "/run/certificados.crt";' > "$RAIZ/run/apt.conf"
+        extra+=("APT_CONFIG=/run/apt.conf")
+    fi
     env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin HOME=/root LANG=C.UTF-8 \
-        DEBIAN_FRONTEND=noninteractive chroot "$RAIZ" "$@"
+        DEBIAN_FRONTEND=noninteractive "${extra[@]}" chroot "$RAIZ" "$@"
 }
 
 lista_paquetes() { cat "$AQUI"/config/paquetes/*.txt | sed 's/#.*//' | xargs; }
@@ -131,6 +143,8 @@ navegador() {
         firefox)
             curl -fsS --retry 3 https://packages.mozilla.org/apt/repo-signing-key.gpg \
                 -o "$RAIZ/usr/share/keyrings/packages.mozilla.org.asc"
+            gpg --show-keys --with-colons "$RAIZ/usr/share/keyrings/packages.mozilla.org.asc" |
+                grep -q "^fpr:.*:$HUELLA_MOZILLA:" || error "la clave de Mozilla no es la esperada."
             cat > "$RAIZ/etc/apt/sources.list.d/mozilla.sources" <<FIN
 Types: deb
 URIs: https://packages.mozilla.org/apt
@@ -144,7 +158,14 @@ Pin: origin packages.mozilla.org
 Pin-Priority: 1000
 FIN
             dentro apt-get update
-            dentro apt-get -y install firefox firefox-l10n-es-ar ;;
+            dentro apt-get -y install firefox firefox-l10n-es-ar
+            # Seguir el idioma del sistema y no preguntar por el navegador predeterminado
+            mkdir -p "$RAIZ/usr/lib/firefox/defaults/pref"
+            cat > "$RAIZ/usr/lib/firefox/defaults/pref/sistema.js" <<FIN
+pref("intl.locale.requested", "");
+pref("browser.shell.checkDefaultBrowser", false);
+FIN
+            ;;
         *) error "NAVEGADOR=\"$NAVEGADOR\" no es válido (epiphany o firefox)." ;;
     esac
 }
