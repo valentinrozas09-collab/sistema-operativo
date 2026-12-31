@@ -4,6 +4,12 @@ import calamares.slideshow 1.0
 Presentation {
     id: presentation
 
+    // Sin esto el fondo es blanco y los textos claros no se leen
+    Rectangle {
+        anchors.fill: parent
+        color: "#1b1e23"
+    }
+
     Timer {
         interval: 9000
         running: true

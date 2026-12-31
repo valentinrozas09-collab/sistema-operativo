@@ -83,7 +83,17 @@ propio = logo(TONOS[PREDETERMINADO])
 texto(f"{iconos}/{ID}.svg", propio)
 texto(f"{iconos}/{ID}-menu.svg", propio)
 png(propio, f"/usr/share/icons/hicolor/256x256/apps/{ID}.png", 256)
-png(propio, f"/usr/share/plymouth/themes/{ID}/logo.png", 128)
+
+# Pantalla de arranque: el logo al centro y, debajo, un arco azul que gira
+arranque = f"/usr/share/plymouth/themes/{ID}"
+png(propio, f"{arranque}/watermark.png", 128)
+CUADROS = 30
+for n in range(CUADROS):
+    png('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40">'
+        f'<g fill="none" stroke-width="3" stroke-linecap="round" transform="rotate({n * 360 / CUADROS} 20 20)">'
+        f'<circle cx="20" cy="20" r="16" stroke="{RESALTE}"/>'
+        f'<path d="M20 4a16 16 0 0 1 16 16" stroke="{TONOS[PREDETERMINADO]}"/></g></svg>',
+        f"{arranque}/throbber-{n + 1:04d}.png", 40)
 png(propio, "/etc/calamares/branding/sistema/logo.png", 128)
 
 # --- Íconos: trazo plateado con un detalle azul ------------------------------

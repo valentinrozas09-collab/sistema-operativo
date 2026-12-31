@@ -60,11 +60,18 @@ desviar /usr/share/backgrounds/xfce/xfce-x.svg
 ln -sf "/usr/share/backgrounds/$ID/fondo.png" /usr/share/backgrounds/xfce/xfce-x.svg
 
 # --- Pantalla de arranque ---
-tema=/usr/share/plymouth/themes/spinner
-desviar "$tema/watermark.png"
-cp "/usr/share/plymouth/themes/$ID/logo.png" "$tema/watermark.png"
+# Parte del tema de Ubuntu (que trae los cuadros para la clave del disco) y
+# cambia los colores y la posición; los dibujos salen de generar-aspecto.py.
+base=/usr/share/plymouth/themes/spinner
+tema="/usr/share/plymouth/themes/$ID"
+cp "$base"/{bullet,capslock,entry,keyboard,keymap-render,lock}.png "$tema/"
+sed -e "s|^ImageDir=.*|ImageDir=$tema|" -e "s|^Name=.*|Name=$NOMBRE|" -e '/^Name\[/d' \
+    -e 's/^Background\(Start\|End\)Color=.*/Background\1Color=0x15171b/' \
+    -e 's/^WatermarkVerticalAlignment=.*/WatermarkVerticalAlignment=.42/' \
+    -e 's/^VerticalAlignment=.*/VerticalAlignment=.62/' \
+    "$base/spinner.plymouth" > "$tema/$ID.plymouth"
 update-alternatives --quiet --install /usr/share/plymouth/themes/default.plymouth \
-    default.plymouth "$tema/spinner.plymouth" 200
+    default.plymouth "$tema/$ID.plymouth" 200
 
 # --- Menú de programas ---
 # Las copias en /usr/local tienen prioridad y sobreviven a las actualizaciones.

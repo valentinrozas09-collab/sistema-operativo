@@ -18,3 +18,16 @@ QProgressBar {
 }
 QProgressBar::chunk { background-color: #4a8df8; border-radius: 5px; }
 QToolTip { background-color: #2b3038; color: #e6e9ed; border: 1px solid #3a4049; }
+/* Sin borde propio, los botones de opción no se distinguen del fondo */
+QRadioButton::indicator, QCheckBox::indicator {
+    width: 14px; height: 14px; background-color: #121418; border: 2px solid #8b93a0;
+}
+QRadioButton::indicator { border-radius: 9px; }
+QCheckBox::indicator { border-radius: 4px; }
+QRadioButton::indicator:hover, QCheckBox::indicator:hover,
+QRadioButton::indicator:focus, QCheckBox::indicator:focus { border-color: #4a8df8; }
+QRadioButton::indicator:checked, QCheckBox::indicator:checked {
+    background-color: #4a8df8; border-color: #dfe3e8;
+}
+/* Calamares escribe estos nombres siempre en negro: necesitan fondo claro */
+PartitionLabelsView { background-color: #c3cad4; }
