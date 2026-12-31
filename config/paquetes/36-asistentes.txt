@@ -1,0 +1,5 @@
+# Gemini en la terminal funciona sobre Node. Los asistentes se descargan
+# aparte (construir.sh), con versión fija.
+nodejs
+git
+ripgrep

@@ -1,0 +1,11 @@
+#!/bin/sh
+# Ejecuta un programa con un máximo de memoria RAM: con-limite 2G programa ...
+# Si lo supera se cierra solo ese programa, no el escritorio.
+tope=$1; shift
+while read -r clave valor _; do [ "$clave" = MemTotal: ] && break; done < /proc/meminfo
+# Con poca RAM el programa necesita el intercambio para funcionar: se le da 1 GB
+if [ "$valor" -gt 3000000 ]; then cambio=0; else cambio=1G; fi
+if systemd-run --user --scope --quiet -p MemoryMax="$tope" true 2>/dev/null; then
+    exec systemd-run --user --scope --quiet -p MemoryMax="$tope" -p MemorySwapMax="$cambio" -- "$@"
+fi
+exec "$@"   # sin sesión de usuario (por ejemplo, con sudo) no se puede limitar

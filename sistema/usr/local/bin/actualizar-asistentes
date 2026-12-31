@@ -1,0 +1,59 @@
+#!/usr/bin/python3 -I
+"""Baja la última versión de Gemini y OpenCode para este usuario, sin administrador."""
+import base64
+import hashlib
+import json
+import os
+import shutil
+import sys
+import tarfile
+import tempfile
+import urllib.request
+
+BASE = os.path.expanduser("~/.local/share/asistentes")
+SISTEMA = "/opt/asistentes"
+PAQUETES = {"gemini": "@google/gemini-cli", "opencode": "opencode-linux-x64-baseline"}
+
+
+def version(carpeta):
+    try:
+        with open(f"{carpeta}/package.json", encoding="utf-8") as f:
+            return json.load(f)["version"]
+    except OSError:
+        return None
+
+
+def actualizar(nombre, paquete):
+    with urllib.request.urlopen(f"https://registry.npmjs.org/{paquete}/latest", timeout=30) as r:
+        datos = json.load(r)
+    destino = f"{BASE}/{nombre}"
+    actual = version(destino) or version(f"{SISTEMA}/{nombre}")
+    if actual == datos["version"]:
+        print(f"{nombre}: ya está al día ({actual}).")
+        return
+    print(f"{nombre}: bajando {datos['version']} (tenías {actual})…", flush=True)
+    os.makedirs(BASE, exist_ok=True)
+    # Se arma aparte y se cambia al final: si algo falla, queda la versión anterior
+    with tempfile.TemporaryDirectory(dir=BASE) as temporal:
+        archivo, suma = f"{temporal}/paquete.tgz", hashlib.sha512()
+        with urllib.request.urlopen(datos["dist"]["tarball"], timeout=60) as r, open(archivo, "wb") as f:
+            while bloque := r.read(1 << 20):
+                suma.update(bloque)
+                f.write(bloque)
+        if "sha512-" + base64.b64encode(suma.digest()).decode() != datos["dist"]["integrity"]:
+            raise ValueError("la descarga llegó dañada; probá de nuevo")
+        with tarfile.open(archivo) as t:
+            t.extractall(temporal, filter="data")
+        shutil.rmtree(destino, ignore_errors=True)
+        os.rename(f"{temporal}/package", destino)
+    print(f"{nombre}: listo.")
+
+
+fallo = False
+for nombre, paquete in PAQUETES.items():
+    try:
+        actualizar(nombre, paquete)
+    except (OSError, ValueError, KeyError, tarfile.TarError) as e:
+        print(f"{nombre}: no se pudo actualizar ({e}).", file=sys.stderr)
+        fallo = True
+sys.exit(fallo)

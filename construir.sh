@@ -30,11 +30,11 @@ error() { printf '\033[1;31mError: %s\033[0m\n' "$*" >&2; exit 1; }
 [ "$(id -u)" = 0 ] || error "hay que ejecutarlo como administrador (sudo)."
 
 falta=""
-for h in debootstrap mksquashfs xorriso mkfs.vfat mcopy curl gpg; do
+for h in debootstrap mksquashfs xorriso mkfs.vfat mcopy curl gpg openssl; do
     command -v "$h" >/dev/null || falta="$falta $h"
 done
 [ -z "$falta" ] || error "faltan herramientas:$falta
-Instalalas con: sudo apt install debootstrap squashfs-tools xorriso dosfstools mtools curl gpg"
+Instalalas con: sudo apt install debootstrap squashfs-tools xorriso dosfstools mtools curl gpg openssl"
 
 # --- Entrar y salir del sistema en construcción ------------------------------
 
@@ -138,6 +138,8 @@ FIN
     dentro apt-get -y install $(lista_paquetes)
     navegador
     blood
+    asistente gemini @google/gemini-cli "$GEMINI_VERSION" "$GEMINI_SUMA"
+    asistente opencode opencode-linux-x64-baseline "$OPENCODE_VERSION" "$OPENCODE_SUMA"
     dentro apt-get clean
 }
 
@@ -154,6 +156,20 @@ blood() {
     tar -xzf "$paquete" -C "$destino" --no-same-owner
     echo "$BLOOD_SHA256" > "$destino/.archive-sha256"
     rm -f "$paquete"
+}
+
+asistente() { # nombre paquete versión suma
+    local destino="$RAIZ/opt/asistentes/$1" archivo="$TRABAJO/$1-$3.tgz"
+    [ "$(cat "$destino/.suma" 2>/dev/null)" != "$4" ] || return 0
+    curl -fsSL --retry 3 -o "$archivo" "https://registry.npmjs.org/$2/-/${2##*/}-$3.tgz"
+    [ "sha512-$(openssl dgst -sha512 -binary "$archivo" | base64 -w0)" = "$4" ] ||
+        error "la descarga de $1 no coincide con su suma."
+    rm -rf "$destino"
+    mkdir -p "$destino"
+    tar -xzf "$archivo" -C "$destino" --strip-components=1 --no-same-owner
+    chmod -R u=rwX,go=rX "$destino"
+    echo "$4" > "$destino/.suma"
+    rm -f "$archivo"
 }
 
 navegador() {

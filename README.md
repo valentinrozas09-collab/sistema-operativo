@@ -31,7 +31,7 @@ Hace falta Ubuntu o Debian (puede ser una máquina virtual), internet y unos
 15 GB libres.
 
 ```bash
-sudo apt install debootstrap squashfs-tools xorriso dosfstools mtools curl gpg
+sudo apt install debootstrap squashfs-tools xorriso dosfstools mtools curl gpg openssl
 ```
 
 ```bash
@@ -68,6 +68,22 @@ Abrí **Nuevo programa** desde el menú, elegí un nombre y el lenguaje. Se crea
 - **Blood** es experimental: sus autores avisan que cambia sin mantener
   compatibilidad y que no es para producción. Necesita un procesador con AVX2
   (la mayoría de los fabricados desde 2013-2015).
+
+## Asistentes de IA
+
+Vienen instalados, sin cuenta ni clave: cada persona conecta la suya.
+
+| En el menú | Qué es | Qué cuenta usa |
+|---|---|---|
+| **Gemini** | El chat de Google, en el navegador | Cuenta de Google personal |
+| **Gemini para programar** | Gemini CLI, en la terminal | Clave paga o cuenta de empresa: Google dejó de aceptar cuentas personales en junio de 2026 |
+| **OpenCode** | Asistente para programar, en la terminal | La que elijas, con `/connect` |
+
+Los dos de la terminal pueden usar hasta 2 GB de RAM; si lo superan se cierran
+solo ellos, no el escritorio. Conviene una PC con 2 GB o más: con menos andan,
+pero apoyándose en el intercambio. Trabajan en
+`Documentos/Programas` y no se actualizan solos: para bajar la última versión,
+`actualizar-asistentes`.
 
 ## Apariencia
 

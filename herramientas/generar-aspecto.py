@@ -111,6 +111,9 @@ ICONOS = {
         ("M4 6h5M13 6h7M4 12h10M18 12h2M4 18h3M11 18h9",
          "M11 4a2 2 0 1 0 0 4a2 2 0 0 0 0-4zM16 10a2 2 0 1 0 0 4a2 2 0 0 0 0-4zM9 16a2 2 0 1 0 0 4a2 2 0 0 0 0-4z"),
     "applications-development geany": ("M8 7l-5 5l5 5M16 7l5 5l-5 5", "M13.5 5l-3 14"),
+    "gemini-web": ("M4 4h16v13h-9l-4 4v-4H4z", "M12 7c.5 2.5 1 3 3.5 3.5c-2.5.5-3 1-3.5 3.5c-.5-2.5-1-3-3.5-3.5c2.5-.5 3-1 3.5-3.5z"),
+    "gemini-terminal": ("M3 4h18v16H3zM6.5 9l2.5 3l-2.5 3", "M15 8c.6 3 1 3.4 4 4c-3 .6-3.4 1-4 4c-.6-3-1-3.4-4-4c3-.6 3.4-1 4-4z"),
+    "opencode": ("M3 4h18v16H3z", "M9 9l-3 3l3 3M15 9l3 3l-3 3M13 8.5l-2 7"),
     "nuevo-programa": ("M14 3H6v18h13V8zM14 3v5h5", "M12.5 11v6M9.5 14h6"),
     "atril": (HOJA, "M9 16c3-1 4-5 3-7c-1 3 2 6 4 6c-2-1-5 0-7 1z"),
     "org.xfce.mousepad accessories-text-editor": ("M5 4h14v17H5zM9 2.5v3M15 2.5v3", "M8.5 11h7M8.5 15h4"),
@@ -184,7 +187,7 @@ MaxSize=512
 Type=Scalable
 """)
 # Los programas propios se ven bien aunque se elija otro juego de íconos
-for nombre in ("apariencia", "nuevo-programa"):
+for nombre in ("apariencia", "nuevo-programa", "gemini-web", "gemini-terminal", "opencode"):
     texto(f"{iconos}/{nombre}.svg", icono(*ICONOS[nombre], TONOS[PREDETERMINADO]))
 
 # --- Temas de los programas --------------------------------------------------

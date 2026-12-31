@@ -33,7 +33,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            debootstrap squashfs-tools xorriso dosfstools mtools curl gpg
+            debootstrap squashfs-tools xorriso dosfstools mtools curl gpg openssl
 
       - name: Construir
         run: |

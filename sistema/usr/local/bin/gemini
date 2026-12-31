@@ -1,0 +1,8 @@
+#!/bin/sh
+# Ejecuta Gemini. Si el usuario bajó una versión más nueva con
+# "actualizar-asistentes", usa esa; si no, la que viene con el sistema.
+# Sin relanzarse: Gemini abre un segundo proceso solo para poder usar más memoria.
+export GEMINI_CLI_NO_RELAUNCH=true
+propio="$HOME/.local/share/asistentes/gemini/bundle/gemini.js"
+[ -e "$propio" ] || propio=/opt/asistentes/gemini/bundle/gemini.js
+exec con-limite 2G node "$propio" "$@"

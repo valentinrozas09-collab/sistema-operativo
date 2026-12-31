@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Gemini
+Comment=Asistente de IA de Google en el navegador, con tu cuenta
+Exec=xdg-open https://gemini.google.com/app
+Icon=gemini-web
+Categories=Network;
+Keywords=ia;inteligencia;artificial;asistente;chat;google;
