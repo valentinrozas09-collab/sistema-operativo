@@ -30,4 +30,4 @@ QRadioButton::indicator:checked, QCheckBox::indicator:checked {
     background-color: #4a8df8; border-color: #dfe3e8;
 }
 /* Calamares escribe estos nombres siempre en negro: necesitan fondo claro */
-PartitionLabelsView { background-color: #c3cad4; }
+PartitionLabelsView { background-color: #ffffff; }
