@@ -109,6 +109,7 @@ renombrar libreoffice-calc "Planillas (Calc)"
 renombrar libreoffice-impress "Presentaciones (Impress)"
 renombrar org.gnome.FileRoller "Archivos comprimidos"
 renombrar simple-scan "Escáner"
+renombrar xfce-ui-settings "Temas y letras"
 renombrar xfce4-taskmanager "Administrador de tareas"
 renombrar xfce4-screenshooter "Captura de pantalla"
 

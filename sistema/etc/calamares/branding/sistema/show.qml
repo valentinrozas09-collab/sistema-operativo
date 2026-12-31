@@ -23,7 +23,7 @@ Presentation {
                 text: titulo
                 font.pixelSize: 28
                 font.bold: true
-                color: "#1f4f78"
+                color: "#74b9f2"
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.WordWrap
             }
@@ -31,7 +31,7 @@ Presentation {
                 width: parent.width
                 text: detalle
                 font.pixelSize: 17
-                color: "#2b3440"
+                color: "#e6e9ed"
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.WordWrap
             }

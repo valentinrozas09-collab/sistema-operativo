@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <channel name="xsettings" version="1.0">
   <property name="Net" type="empty">
-    <property name="ThemeName" type="string" value="Orchis-Light-Compact"/>
-    <property name="IconThemeName" type="string" value="Papirus-Light"/>
+    <property name="ThemeName" type="string" value="Escritorio-Azul"/>
+    <property name="IconThemeName" type="string" value="Escritorio-Azul"/>
     <property name="EnableEventSounds" type="bool" value="false"/>
   </property>
   <property name="Xft" type="empty">
@@ -12,7 +12,7 @@
     <property name="RGBA" type="string" value="none"/>
   </property>
   <property name="Gtk" type="empty">
-    <property name="FontName" type="string" value="Inter 10"/>
+    <property name="FontName" type="string" value="Sora 10"/>
     <property name="MonospaceFontName" type="string" value="Noto Sans Mono 10"/>
     <property name="CursorThemeName" type="string" value="Bibata-Modern-Classic"/>
     <property name="CursorThemeSize" type="int" value="24"/>

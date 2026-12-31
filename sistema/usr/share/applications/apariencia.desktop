@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Apariencia
+Comment=Cambia el tono de azul y el fondo de pantalla
+Exec=apariencia
+Icon=apariencia
+Categories=Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-PersonalSettings;
+Keywords=tema;color;azul;celeste;fondo;escritorio;personalizar;aspecto;

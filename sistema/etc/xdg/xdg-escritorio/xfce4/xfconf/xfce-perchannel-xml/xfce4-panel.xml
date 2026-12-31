@@ -3,20 +3,20 @@
   <property name="configver" type="int" value="2"/>
   <property name="panels" type="array">
     <value type="int" value="1"/>
-    <property name="dark-mode" type="bool" value="false"/>
+    <property name="dark-mode" type="bool" value="true"/>
     <property name="panel-1" type="empty">
       <!-- Barra superior, ancho completo y fija -->
       <property name="position" type="string" value="p=6;x=0;y=0"/>
       <property name="length" type="double" value="100"/>
       <property name="position-locked" type="bool" value="true"/>
-      <property name="size" type="uint" value="30"/>
+      <property name="size" type="uint" value="32"/>
       <property name="icon-size" type="uint" value="16"/>
       <property name="background-style" type="uint" value="1"/>
       <property name="background-rgba" type="array">
-        <value type="double" value="0.97"/>
-        <value type="double" value="0.97"/>
-        <value type="double" value="0.98"/>
-        <value type="double" value="0.88"/>
+        <value type="double" value="0.082"/>
+        <value type="double" value="0.09"/>
+        <value type="double" value="0.106"/>
+        <value type="double" value="1"/>
       </property>
       <property name="plugin-ids" type="array">
         <value type="int" value="1"/>
@@ -39,12 +39,12 @@
       <property name="show-button-icon" type="bool" value="true"/>
       <property name="launcher-show-description" type="bool" value="false"/>
       <property name="launcher-icon-size" type="int" value="3"/>
-      <property name="category-icon-size" type="int" value="1"/>
+      <property name="category-icon-size" type="int" value="-1"/>
       <property name="view-mode" type="int" value="0"/>
       <property name="position-search-alternate" type="bool" value="true"/>
       <property name="position-commands-alternate" type="bool" value="false"/>
-      <property name="menu-width" type="int" value="620"/>
-      <property name="menu-height" type="int" value="520"/>
+      <property name="menu-width" type="int" value="660"/>
+      <property name="menu-height" type="int" value="560"/>
       <property name="favorites" type="array">
         <value type="string" value="@NAVEGADOR_ESCRITORIO@"/>
         <value type="string" value="thunar.desktop"/>
@@ -75,7 +75,7 @@
       <property name="mode" type="uint" value="2"/>
       <property name="digital-layout" type="uint" value="3"/>
       <property name="digital-time-format" type="string" value="%a %-d %b  %H:%M "/>
-      <property name="digital-time-font" type="string" value="Inter Medium 10"/>
+      <property name="digital-time-font" type="string" value="Sora 10"/>
       <property name="tooltip-format" type="string" value="%A %-d de %B de %Y"/>
     </property>
     <!-- Escritorios: un botón numerado por cada uno -->
@@ -90,7 +90,7 @@
       <property name="use-label" type="bool" value="false"/>
       <property name="update-period" type="uint" value="3000"/>
       <property name="enable-single-row" type="bool" value="true"/>
-      <property name="font" type="string" value="Inter 10"/>
+      <property name="font" type="string" value="Sora 10"/>
     </property>
   </property>
 </channel>

@@ -50,7 +50,7 @@ def crear(texto, lenguaje):
 
 def main():
     dialogo = Gtk.Dialog(title="Nuevo programa")
-    dialogo.set_icon_name("applications-development")
+    dialogo.set_icon_name("nuevo-programa")
     dialogo.set_position(Gtk.WindowPosition.CENTER)
     dialogo.add_button("Cancelar", Gtk.ResponseType.CANCEL)
     dialogo.add_button("Crear", Gtk.ResponseType.OK)

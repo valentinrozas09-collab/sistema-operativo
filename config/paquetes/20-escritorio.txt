@@ -63,7 +63,7 @@ libspa-0.2-bluetooth
 orchis-gtk-theme
 papirus-icon-theme
 bibata-cursor-theme
-fonts-inter
+fonts-sora
 fonts-noto-core
 fonts-noto-color-emoji
 fonts-liberation

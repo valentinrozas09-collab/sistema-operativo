@@ -3,6 +3,6 @@ Type=Application
 Name=Nuevo programa
 Comment=Crea un programa en Python o en Blood y lo abre en el editor
 Exec=nuevo-programa
-Icon=document-new
+Icon=nuevo-programa
 Categories=Development;
 Keywords=blood;python;programar;código;proyecto;

@@ -121,6 +121,10 @@ FIN
 path-exclude=/usr/share/icons/Bibata-Original-*
 path-exclude=/usr/share/icons/Bibata-Modern-Amber/*
 path-exclude=/usr/share/icons/Bibata-Modern-Ice/*
+# Grosores de la letra que no se usan
+path-exclude=/usr/share/fonts/opentype/sora/Sora-*Light.otf
+path-exclude=/usr/share/fonts/opentype/sora/Sora-Thin.otf
+path-exclude=/usr/share/fonts/opentype/sora/Sora-ExtraBold.otf
 # Firmware de equipos de red de centros de datos y de procesadores ARM
 path-exclude=/usr/lib/firmware/mellanox/*
 path-exclude=/usr/lib/firmware/mrvl/prestera/*

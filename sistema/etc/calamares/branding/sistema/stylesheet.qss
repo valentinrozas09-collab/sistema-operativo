@@ -1,0 +1,20 @@
+/* Instalador oscuro, con los mismos colores que el escritorio */
+QWidget { background-color: #1b1e23; color: #e6e9ed; }
+QWidget:disabled { color: #8b93a0; }
+#sidebarApp, #logoApp { background-color: #15171b; }
+QLineEdit, QListView, QTreeView, QTextEdit, QTextBrowser, QComboBox, QComboBox QAbstractItemView {
+    background-color: #121418; border: 1px solid #3a4049; border-radius: 6px; padding: 5px;
+    selection-background-color: #4a8df8; selection-color: #0b1016;
+}
+QLineEdit:focus, QComboBox:focus { border-color: #4a8df8; }
+QListView::item:selected, QTreeView::item:selected { background-color: #4a8df8; color: #0b1016; }
+QPushButton {
+    background-color: #2b3038; border: 1px solid #3a4049; border-radius: 8px; padding: 8px 16px;
+}
+QPushButton:hover, QPushButton:focus { border-color: #4a8df8; }
+QPushButton:disabled { background-color: #1f2227; }
+QProgressBar {
+    background-color: #121418; border: 1px solid #3a4049; border-radius: 6px; text-align: center;
+}
+QProgressBar::chunk { background-color: #4a8df8; border-radius: 5px; }
+QToolTip { background-color: #2b3038; color: #e6e9ed; border: 1px solid #3a4049; }

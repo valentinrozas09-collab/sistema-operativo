@@ -4,7 +4,7 @@ Sistema operativo liviano y fácil de usar para la casa, en español. Se prueba
 desde un USB sin tocar la PC y se instala desde el mismo USB.
 
 - **Base:** Ubuntu 26.04 LTS, sin snaps
-- **Escritorio:** Xfce, con barra arriba, dock abajo y botones de ventana a la izquierda
+- **Escritorio:** Xfce oscuro con detalles azules, con barra arriba, dock abajo y botones de ventana a la izquierda
 - **Incluye:** Firefox, documentos y planillas (LibreOffice), PDF, fotos, videos,
   impresoras, escáner y tienda de programas
 - **Para programar:** editor Geany con Python y [Blood](https://github.com/anomalyco/blood)
@@ -68,6 +68,12 @@ Abrí **Nuevo programa** desde el menú, elegí un nombre y el lenguaje. Se crea
 - **Blood** es experimental: sus autores avisan que cambia sin mantener
   compatibilidad y que no es para producción. Necesita un procesador con AVX2
   (la mayoría de los fabricados desde 2013-2015).
+
+## Apariencia
+
+El sistema es oscuro, con detalles azules. En **Ajustes → Apariencia** se elige
+el tono (azul, celeste o índigo) y el fondo de pantalla (Noche, Plata, Glaciar o
+una imagen propia). El cambio se ve al instante.
 
 ## Escritorios
 

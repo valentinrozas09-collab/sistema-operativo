@@ -1,0 +1,147 @@
+#!/usr/bin/python3 -I
+"""Elige el tono de azul y el fondo de pantalla. Los cambios se ven al instante."""
+import os
+import subprocess
+import sys
+
+import gi
+
+gi.require_version("Gtk", "3.0")
+gi.require_version("Gdk", "3.0")
+from gi.repository import Gdk, GdkPixbuf, Gio, Gtk  # noqa: E402
+
+FONDOS = "/usr/share/backgrounds/@ID@"
+# nombre visible, tema (lo genera herramientas/generar-aspecto.py), color
+TONOS = (("Azul", "Escritorio-Azul", "#4a8df8"), ("Celeste", "Escritorio-Celeste", "#74b9f2"),
+         ("Índigo", "Escritorio-Indigo", "#8296ff"))
+IMAGENES = (("Noche", f"{FONDOS}/noche.png"), ("Plata", f"{FONDOS}/plata.png"),
+            ("Glaciar", f"{FONDOS}/glaciar.png"))
+ESCRITORIOS = 4
+ESTILO = b"""
+.tono { border-radius: 50%; min-width: 22px; min-height: 22px; }
+.tono-0 { background-color: #4a8df8; } .tono-1 { background-color: #74b9f2; } .tono-2 { background-color: #8296ff; }
+.opcion { padding: 10px; border-radius: 8px; border: 2px solid transparent; }
+.opcion:checked { border-color: @theme_selected_bg_color; background-color: alpha(@theme_fg_color, 0.06);
+  color: @theme_fg_color; }
+.titulo { font-weight: 600; font-size: 115%; }
+"""
+
+
+def xfconf(canal, *args):
+    return subprocess.run(["xfconf-query", "-c", canal, *args], capture_output=True, text=True).stdout.strip()
+
+
+def guardar(canal, propiedad, valor):
+    xfconf(canal, "-p", propiedad, "-n", "-t", "string", "-s", valor)
+
+
+def aplicar_tono(tema):
+    guardar("xsettings", "/Net/ThemeName", tema)
+    guardar("xsettings", "/Net/IconThemeName", tema)
+    guardar("xfwm4", "/general/theme", tema)
+    ajustes = Gio.Settings.new("org.gnome.desktop.interface")
+    ajustes.set_string("gtk-theme", tema)
+    ajustes.set_string("icon-theme", tema)
+    # Los programas que no usan el tema (Firefox, la Tienda) toman de acá el color
+    Gio.Settings.new("org.x.apps.portal").set_string("accent-rgb", {t: c for _, t, c in TONOS}[tema])
+    Gio.Settings.sync()
+
+
+def monitores():
+    pantalla = Gdk.Display.get_default()
+    return [pantalla.get_monitor(i).get_model() or str(i) for i in range(pantalla.get_n_monitors())]
+
+
+def aplicar_fondo(ruta):
+    """Xfce guarda el fondo por monitor y escritorio: se cambia en todos."""
+    lugares = {p.rpartition("/")[0] for p in xfconf("xfce4-desktop", "-l").split() if p.endswith("/last-image")}
+    lugares |= {f"/backdrop/screen0/monitor{m}/workspace{e}" for m in monitores() for e in range(ESCRITORIOS)}
+    for lugar in sorted(lugares):
+        guardar("xfce4-desktop", f"{lugar}/last-image", ruta)
+        xfconf("xfce4-desktop", "-p", f"{lugar}/image-style", "-n", "-t", "int", "-s", "5")
+
+
+def fondo_actual():
+    """Sin nada elegido se usa el primero; "" si es una imagen propia."""
+    for m in monitores():
+        ruta = xfconf("xfce4-desktop", "-p", f"/backdrop/screen0/monitor{m}/workspace0/last-image")
+        if ruta:
+            ruta = os.path.realpath(ruta)
+            return ruta if ruta in dict(IMAGENES).values() else ""
+    return IMAGENES[0][1]
+
+
+class Apariencia(Gtk.ApplicationWindow):
+    def __init__(self, app):
+        super().__init__(application=app, title="Apariencia", icon_name="apariencia", resizable=False)
+        self.set_position(Gtk.WindowPosition.CENTER)
+        caja = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, border_width=20)
+        self.add(caja)
+        tema = xfconf("xsettings", "-p", "/Net/ThemeName")
+        muestras = []
+        for i in range(len(TONOS)):
+            muestra = Gtk.Box(valign=Gtk.Align.CENTER)
+            muestra.get_style_context().add_class("tono")
+            muestra.get_style_context().add_class(f"tono-{i}")
+            muestras.append(muestra)
+        self.seccion(caja, "Tono de azul", [(n, m, v) for (n, v, _), m in zip(TONOS, muestras)],
+                     tema, aplicar_tono, Gtk.Orientation.HORIZONTAL)
+        vistas = [Gtk.Image.new_from_pixbuf(GdkPixbuf.Pixbuf.new_from_file_at_scale(r, 160, 90, True))
+                  for _, r in IMAGENES]
+        self.seccion(caja, "Fondo de pantalla", [(n, v, r) for (n, r), v in zip(IMAGENES, vistas)],
+                     fondo_actual(), aplicar_fondo, Gtk.Orientation.VERTICAL)
+
+        otra = Gtk.Button(label="Usar una imagen propia…", halign=Gtk.Align.START, margin_top=6)
+        otra.connect("clicked", self.elegir_imagen)
+        caja.add(otra)
+        caja.show_all()
+
+    def seccion(self, caja, titulo, opciones, actual, aplicar, sentido):
+        etiqueta = Gtk.Label(label=titulo, xalign=0, margin_top=4)
+        etiqueta.get_style_context().add_class("titulo")
+        caja.add(etiqueta)
+        fila = Gtk.Box(spacing=12, homogeneous=True)
+        caja.add(fila)
+        # El oculto queda marcado cuando lo que está en uso no es ninguna de las opciones
+        grupo = Gtk.RadioButton()
+        for nombre, muestra, valor in opciones:
+            boton = Gtk.RadioButton(group=grupo, draw_indicator=False)
+            boton.get_style_context().add_class("opcion")
+            dentro = Gtk.Box(orientation=sentido, spacing=10)
+            dentro.add(muestra)
+            dentro.add(Gtk.Label(label=nombre, xalign=0))
+            boton.add(dentro)
+            boton.set_active(valor == actual)
+            boton.connect("toggled", lambda b, v: b.get_active() and aplicar(v), valor)
+            fila.add(boton)
+        if titulo.startswith("Fondo"):
+            self.sin_fondo = grupo
+
+    def elegir_imagen(self, _):
+        d = Gtk.FileChooserDialog(title="Elegir una imagen", transient_for=self, action=Gtk.FileChooserAction.OPEN)
+        d.add_buttons("Cancelar", Gtk.ResponseType.CANCEL, "Usar", Gtk.ResponseType.OK)
+        filtro = Gtk.FileFilter()
+        filtro.set_name("Imágenes")
+        filtro.add_pixbuf_formats()
+        d.add_filter(filtro)
+        if d.run() == Gtk.ResponseType.OK:
+            self.sin_fondo.set_active(True)
+            aplicar_fondo(d.get_filename())
+        d.destroy()
+
+
+def activar(app):
+    ventana = app.get_active_window()
+    if not ventana:
+        css = Gtk.CssProvider()
+        css.load_from_data(ESTILO)
+        Gtk.StyleContext.add_provider_for_screen(
+            Gdk.Screen.get_default(), css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+        ventana = Apariencia(app)
+    ventana.present()
+
+
+if __name__ == "__main__":
+    aplicacion = Gtk.Application(application_id="local.apariencia")
+    aplicacion.connect("activate", activar)
+    sys.exit(aplicacion.run())

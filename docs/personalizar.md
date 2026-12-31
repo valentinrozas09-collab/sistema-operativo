@@ -11,7 +11,10 @@ Después de cualquier cambio se regenera solo la parte afectada:
 | Versión de Blood | `config/sistema.conf` (versión y suma SHA-256) | `paquetes personalizar iso` |
 | Editor y herramientas para programar | `config/paquetes/35-programacion.txt` y `sistema/usr/share/geany/` | `paquetes personalizar iso` |
 | Uso de memoria | `sistema/etc/systemd/zram-generator.conf`, `sistema/etc/sysctl.d/60-memoria.conf` y `sistema/etc/default/earlyoom` | `personalizar iso` |
-| Colores, logo, fondo y botones de ventana | `herramientas/generar-aspecto.py` | `personalizar iso` |
+| Tonos de azul, grises, íconos, fondos, logo y botones de ventana | `herramientas/generar-aspecto.py` | `personalizar iso` |
+| Opciones de la ventana Apariencia | `sistema/usr/local/bin/apariencia` (mismos tonos y fondos que el anterior) | `personalizar iso` |
+| Colores del instalador | `sistema/etc/calamares/branding/sistema/` | `personalizar iso` |
+| Colores de la terminal | `xfce4-terminal.xml`, en `sistema/etc/xdg/xdg-escritorio/xfce4/` | `personalizar iso` |
 | Íconos del dock | `sistema/etc/skel/.config/plank/` y `sistema/usr/share/glib-2.0/schemas/` | `personalizar iso` |
 | Barra superior, atajos, ventanas | `sistema/etc/xdg/xdg-escritorio/xfce4/` | `personalizar iso` |
 | Cantidad de escritorios | `workspace_count` en `sistema/etc/xdg/xdg-escritorio/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml` | `personalizar iso` |
@@ -25,6 +28,14 @@ Por ejemplo:
 ```bash
 sudo ./construir.sh personalizar iso
 ```
+
+## Cómo está hecho el aspecto
+
+`generar-aspecto.py` arma un tema completo por cada tono (`Escritorio-Azul`,
+`Escritorio-Celeste` y `Escritorio-Indigo`): programas, íconos y bordes de
+ventana. Parte de Orchis oscuro y le cambia los colores; los íconos que no
+dibuja salen de Papirus. No usa transparencias ni desenfoques en los temas,
+para no sumar trabajo a equipos modestos.
 
 ## Cómo funciona con poca memoria
 

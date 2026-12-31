@@ -35,7 +35,7 @@ done
 # Ancho fijo para que la barra no se mueva; en rojo lo que está al límite
 dato() { # etiqueta valor unidad límite
     v=$2; [ "$v" -lt 10 ] && v=" $v"   # espacio del ancho de una cifra
-    [ "$2" -ge "$4" ] && v="<span foreground='#c01c28'>$v$3</span>" || v="$v$3"
+    [ "$2" -ge "$4" ] && v="<span foreground='#ff7b72'>$v$3</span>" || v="$v$3"
     printf '%s%s' "$1" "$v"
 }
 printf "<txt><span font_features='tnum'>"
