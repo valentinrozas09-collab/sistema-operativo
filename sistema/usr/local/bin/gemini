@@ -1,8 +1,9 @@
 #!/bin/sh
-# Ejecuta Gemini. Si el usuario bajó una versión más nueva con
-# "actualizar-asistentes", usa esa; si no, la que viene con el sistema.
-# Sin relanzarse: Gemini abre un segundo proceso solo para poder usar más memoria.
-export GEMINI_CLI_NO_RELAUNCH=true
-propio="$HOME/.local/share/asistentes/gemini/bundle/gemini.js"
-[ -e "$propio" ] || propio=/opt/asistentes/gemini/bundle/gemini.js
-exec con-limite 2G node "$propio" "$@"
+# Abre Gemini en su propia ventana. Google no lo ofrece para Linux y no permite
+# iniciar sesión desde navegadores incrustados, así que se usa Firefox sin sus
+# barras y con un perfil aparte.
+perfil="$HOME/.local/share/gemini"
+mkdir -p "$perfil/chrome"
+cp /usr/local/share/gemini/user.js "$perfil/"
+cp /usr/local/share/gemini/userChrome.css "$perfil/chrome/"
+exec con-limite 2G firefox --profile "$perfil" --class gemini --name gemini https://gemini.google.com/app

@@ -9,7 +9,7 @@ Después de cualquier cambio se regenera solo la parte afectada:
 | Agregar programas | `config/paquetes/30-programas.txt` | `paquetes personalizar iso` |
 | Quitar programas | `config/paquetes/` | borrar `trabajo/raiz` y construir todo |
 | Versión de Blood | `config/sistema.conf` (versión y suma SHA-256) | `paquetes personalizar iso` |
-| Versión de Gemini y OpenCode | `config/sistema.conf` (versión y suma) | `paquetes personalizar iso` |
+| Versión de OpenCode | `config/sistema.conf` (versión y suma) | `paquetes personalizar iso` |
 | Tope de memoria de los asistentes | `sistema/usr/local/bin/gemini` y `opencode` | `personalizar iso` |
 | Editor y herramientas para programar | `config/paquetes/35-programacion.txt` y `sistema/usr/share/geany/` | `paquetes personalizar iso` |
 | Uso de memoria | `sistema/etc/systemd/zram-generator.conf`, `sistema/etc/sysctl.d/60-memoria.conf` y `sistema/etc/default/earlyoom` | `personalizar iso` |

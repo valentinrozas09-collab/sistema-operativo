@@ -1,8 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Gemini para programar
-Comment=Asistente de IA en la terminal; pide una clave paga o cuenta de empresa
-Exec=xfce4-terminal --title=Gemini -x asistente gemini
-Icon=gemini-terminal
-Categories=Development;
-Keywords=ia;inteligencia;artificial;asistente;código;google;

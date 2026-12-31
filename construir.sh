@@ -138,7 +138,6 @@ FIN
     dentro apt-get -y install $(lista_paquetes)
     navegador
     blood
-    asistente gemini @google/gemini-cli "$GEMINI_VERSION" "$GEMINI_SUMA"
     asistente opencode opencode-linux-x64-baseline "$OPENCODE_VERSION" "$OPENCODE_SUMA"
     dentro apt-get clean
 }

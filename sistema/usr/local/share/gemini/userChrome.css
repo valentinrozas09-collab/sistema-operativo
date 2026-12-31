@@ -1,0 +1,2 @@
+/* Solo la página: sin pestañas, dirección ni marcadores */
+#TabsToolbar, #nav-bar, #PersonalToolbar, #toolbar-menubar { visibility: collapse !important; }

@@ -75,15 +75,17 @@ Vienen instalados, sin cuenta ni clave: cada persona conecta la suya.
 
 | En el menú | Qué es | Qué cuenta usa |
 |---|---|---|
-| **Gemini** | El chat de Google, en el navegador | Cuenta de Google personal |
-| **Gemini para programar** | Gemini CLI, en la terminal | Clave paga o cuenta de empresa: Google dejó de aceptar cuentas personales en junio de 2026 |
+| **Gemini** | El chat de Google, en su propia ventana | Cuenta de Google personal |
 | **OpenCode** | Asistente para programar, en la terminal | La que elijas, con `/connect` |
 
-Los dos de la terminal pueden usar hasta 2 GB de RAM; si lo superan se cierran
-solo ellos, no el escritorio. Conviene una PC con 2 GB o más: con menos andan,
-pero apoyándose en el intercambio. Trabajan en
-`Documentos/Programas` y no se actualizan solos: para bajar la última versión,
-`actualizar-asistentes`.
+Google no ofrece una aplicación de Gemini para Linux: esta ventana es la página
+oficial, abierta con Firefox sin barras y con una sesión separada de la del
+navegador. Alt + ← vuelve a la página anterior.
+
+Cada uno puede usar hasta 2 GB de RAM; si lo supera se cierra solo ese programa.
+Conviene una PC con 2 GB o más: con menos andan, pero apoyándose en el
+intercambio. OpenCode trabaja en `Documentos/Programas` y no se actualiza solo:
+para bajar la última versión, `actualizar-asistentes`.
 
 ## Apariencia
 
