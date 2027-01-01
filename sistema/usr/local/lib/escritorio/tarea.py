@@ -50,6 +50,8 @@ class VentanaTarea(Gtk.ApplicationWindow):
         self.detalle.set_text(detalle)
         self.detalle.set_visible(bool(detalle))
         self.boton.set_visible(boton)
+        if boton:
+            self.boton.grab_focus()
 
     def esperar(self, si):
         self.ocupada = si
@@ -82,7 +84,7 @@ class VentanaTarea(Gtk.ApplicationWindow):
             self.esperar(False)
             codigo, ultima = resultado or (1, str(error))
             if codigo in (126, 127):
-                self.mostrar(titulo, "Se canceló: no se cambió nada.", boton=True)
+                self.mostrar(titulo, "No se dio permiso: no se cambió nada.", boton=True)
             else:
                 al_terminar(codigo == 0, ultima)
         en_segundo_plano(correr, fin)
