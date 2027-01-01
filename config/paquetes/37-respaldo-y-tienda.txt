@@ -1,0 +1,6 @@
+# Copias de seguridad: de los documentos (Déjà Dup) y del sistema (Timeshift)
+deja-dup timeshift
+# Programas de Flathub en la Tienda
+flatpak gnome-software-plugin-flatpak
+# Luz nocturna, historial de lo copiado, avisos y pedido de contraseña
+redshift xfce4-clipman-plugin libnotify-bin pkexec

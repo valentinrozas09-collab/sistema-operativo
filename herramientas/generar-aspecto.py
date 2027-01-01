@@ -94,7 +94,8 @@ for n in range(CUADROS):
         f'<circle cx="20" cy="20" r="16" stroke="{RESALTE}"/>'
         f'<path d="M20 4a16 16 0 0 1 16 16" stroke="{TONOS[PREDETERMINADO]}"/></g></svg>',
         f"{arranque}/throbber-{n + 1:04d}.png", 40)
-png(propio, "/etc/calamares/branding/sistema/logo.png", 128)
+if os.path.isdir("/etc/calamares"):       # no está en un sistema ya instalado
+    png(propio, "/etc/calamares/branding/sistema/logo.png", 128)
 
 # --- Íconos: trazo plateado con un detalle azul ------------------------------
 # nombres separados por espacios: (trazo plateado, detalle azul), en 24 x 24
@@ -124,6 +125,12 @@ ICONOS = {
     "gemini": ("M4 4h16v13h-9l-4 4v-4H4z", "M12 7c.5 2.5 1 3 3.5 3.5c-2.5.5-3 1-3.5 3.5c-.5-2.5-1-3-3.5-3.5c2.5-.5 3-1 3.5-3.5z"),
     "opencode": ("M3 4h18v16H3z", "M9 9l-3 3l3 3M15 9l3 3l-3 3M13 8.5l-2 7"),
     "nuevo-programa": ("M14 3H6v18h13V8zM14 3v5h5", "M12.5 11v6M9.5 14h6"),
+    "bienvenida": ("M4 20V9l8-6l8 6v11z", "M12 17c-6-4-3-8 0-5c3-3 6 1 0 5z"),
+    "actualizar-sistema": ("M20 12a8 8 0 0 1-14 5M4 12a8 8 0 0 1 14-5M18 3v4h-4M6 21v-4h4", "M12 9v6M9.5 12.5l2.5 2.5l2.5-2.5"),
+    "controladores": ("M5 7h14v10H5zM8 17v3M12 17v3M16 17v3", "M12 9.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 0 0 0-5z"),
+    "org.gnome.DejaDup": ("M4 5h16v6H4zM4 13h16v6H4z", "M7 8v.1M7 16v.1M11 8h6M11 16h6"),
+    "timeshift": ("M4 12a8 8 0 1 0 3-6.200M4 4v4h4", "M12 8v4.500l3 2"),
+    "xfce4-clipman-plugin clipman org.xfce.clipman": ("M6 5h12v16H6zM9 3h6v4H9z", "M9 12h6M9 16h4"),
     "atril": (HOJA, "M9 16c3-1 4-5 3-7c-1 3 2 6 4 6c-2-1-5 0-7 1z"),
     "org.xfce.mousepad accessories-text-editor": ("M5 4h14v17H5zM9 2.5v3M15 2.5v3", "M8.5 11h7M8.5 15h4"),
     "org.gnome.FileRoller": ("M4 8h16v12H4zM4 8l2-4h12l2 4", "M12 4.5v7M10 15h4"),
@@ -196,7 +203,8 @@ MaxSize=512
 Type=Scalable
 """)
 # Los programas propios se ven bien aunque se elija otro juego de íconos
-for nombre in ("apariencia", "nuevo-programa", "gemini", "opencode"):
+for nombre in ("apariencia", "nuevo-programa", "gemini", "opencode",
+               "bienvenida", "actualizar-sistema", "controladores"):
     texto(f"{iconos}/{nombre}.svg", icono(*ICONOS[nombre], TONOS[PREDETERMINADO]))
 
 # --- Temas de los programas --------------------------------------------------

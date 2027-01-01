@@ -8,7 +8,8 @@ desde un USB sin tocar la PC y se instala desde el mismo USB.
 - **Incluye:** Firefox, documentos y planillas (LibreOffice), PDF, fotos, videos,
   impresoras, escáner y tienda de programas
 - **Para programar:** editor Geany con Python y [Blood](https://github.com/anomalyco/blood)
-- **Se cuida solo:** actualizaciones de seguridad automáticas y firewall activado
+- **Se cuida solo:** actualizaciones de seguridad automáticas, firewall activado y
+  copias de seguridad
 - **Requisitos:** PC de 64 bits, 1 GB de memoria (4 GB para usar cómodo Firefox
   o LibreOffice) y 15 GB de disco. Arranca en equipos con BIOS y con UEFI,
   incluido Secure Boot
@@ -92,6 +93,38 @@ para bajar la última versión, `actualizar-asistentes`.
 El sistema es oscuro, con detalles azules. En **Ajustes → Apariencia** se elige
 el tono (azul, celeste o índigo) y el fondo de pantalla (Noche, Plata, Glaciar o
 una imagen propia). El cambio se ve al instante.
+
+En la misma ventana está la **luz nocturna**: colores cálidos de 20 a 7 h.
+
+## Actualizar Argentum
+
+Cuando hay una versión nueva aparece un aviso, como mucho una vez por día. Se
+instala desde **Ajustes → Actualizar Argentum**, con la contraseña, y se
+conservan documentos, programas y preferencias. Antes se guarda un punto para
+volver atrás, si hay lugar en el disco (ocupa casi lo mismo que el sistema).
+
+Sirve desde la 0.8. Para pasar de una anterior hay que instalar de nuevo.
+
+## Copias de seguridad
+
+- **Copias de seguridad** guarda tus documentos en un disco externo o en la red,
+  a mano o en forma automática.
+- **Volver atrás el sistema** recupera el sistema como estaba en una fecha. No
+  incluye documentos ni crea puntos por su cuenta, salvo el de cada actualización.
+
+## Más programas
+
+La **Tienda** ofrece los de Ubuntu y los de Flathub. Los de Flathub suelen ser
+más nuevos, pero ocupan más: el primero baja además una base común.
+
+## Atajos útiles
+
+| Teclas | Qué hace |
+|---|---|
+| Super | Abre Programas |
+| Super + V | Historial de lo copiado (se borra al cerrar la sesión) |
+| Super + E | Archivos |
+| Super + L | Bloquea la pantalla |
 
 ## Escritorios
 

@@ -1,0 +1,74 @@
+#!/usr/bin/python3 -I
+"""Busca e instala versiones nuevas de @NOMBRE@.
+Con --avisar solo muestra una notificación, si hay una versión nueva."""
+import os
+import subprocess
+import sys
+import time
+
+sys.path.insert(0, "/usr/local/lib/escritorio")
+import versiones  # noqa: E402
+
+
+def avisar():
+    """Al iniciar la sesión, como mucho una vez por día."""
+    marca = os.path.expanduser("~/.cache/version-buscada")
+    if versiones.en_vivo() or (os.path.exists(marca) and time.time() - os.path.getmtime(marca) < 86400):
+        return
+    try:
+        datos = versiones.nueva()
+    except (OSError, ValueError, KeyError):
+        return              # sin internet: se busca la próxima vez
+    os.makedirs(os.path.dirname(marca), exist_ok=True)
+    with open(marca, "w", encoding="utf-8"):
+        pass
+    if datos:
+        r = subprocess.run(["notify-send", "-i", "actualizar-sistema", "-A", "ver=Ver", "-t", "0",
+                            f"Hay una versión nueva: @NOMBRE@ {datos['version']}",
+                            "Se instala sin perder documentos ni preferencias."], capture_output=True, text=True)
+        if r.stdout.strip() == "ver":
+            os.execv(__file__, [__file__])
+
+
+if "--avisar" in sys.argv:
+    avisar()
+    sys.exit()
+
+from tarea import VentanaTarea, en_segundo_plano  # noqa: E402
+from gi.repository import Gtk  # noqa: E402
+
+INSTALAR = "/usr/local/sbin/instalar-actualizacion"
+
+
+class Actualizar(VentanaTarea):
+    def __init__(self, app):
+        super().__init__(app, "Actualizar @NOMBRE@", "actualizar-sistema", "Instalar")
+        self.boton.connect("clicked", lambda _: self.ejecutar(INSTALAR, "Actualizando", self.terminado))
+        if versiones.en_vivo():
+            self.mostrar("Estás usando @NOMBRE@ desde el USB", "Se puede actualizar una vez instalado en la PC.")
+            return
+        self.mostrar("Buscando versiones nuevas…")
+        self.esperar(True)
+        en_segundo_plano(versiones.nueva, self.encontrado)
+
+    def encontrado(self, datos, error):
+        self.esperar(False)
+        if error:
+            self.mostrar("No se pudo buscar", "Revisá la conexión a internet y volvé a abrir esta ventana.")
+        elif not datos:
+            self.mostrar(f"@NOMBRE@ {versiones.INSTALADA} está al día",
+                         "La seguridad de Ubuntu y Firefox se actualiza sola, aparte de esto.")
+        else:
+            notas = datos["notas"].strip()[:600]
+            self.mostrar(f"Hay una versión nueva: {datos['version']}",
+                         (notas + "\n\n" if notas else "") +
+                         "Se conservan tus documentos, programas y preferencias. Antes de instalar se guarda "
+                         "un punto para volver atrás, si hay lugar en el disco.", boton=True)
+
+    def terminado(self, bien, ultima):
+        self.mostrar("Actualización instalada" if bien else "No se pudo actualizar", ultima, boton=not bien)
+
+
+aplicacion = Gtk.Application(application_id="local.actualizar")
+aplicacion.connect("activate", lambda a: (a.get_active_window() or Actualizar(a)).present())
+sys.exit(aplicacion.run())

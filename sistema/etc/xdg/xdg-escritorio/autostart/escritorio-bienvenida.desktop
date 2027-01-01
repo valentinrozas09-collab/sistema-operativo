@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Bienvenida
+Exec=bienvenida --inicio
+OnlyShowIn=XFCE;
+NoDisplay=true

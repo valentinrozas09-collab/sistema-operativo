@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Aviso de versiones nuevas
+# Espera a que haya internet y a que el escritorio termine de cargar
+Exec=sh -c "sleep 90; exec actualizar-sistema --avisar"
+OnlyShowIn=XFCE;
+NoDisplay=true

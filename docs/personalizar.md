@@ -49,6 +49,24 @@ para no sumar trabajo a equipos modestos.
 
 La sesión desde el USB solo tiene el primer y el tercer punto.
 
+## Publicar una versión nueva
+
+Los sistemas instalados buscan la última versión publicada en GitHub
+(`REPOSITORIO` en `config/sistema.conf`).
+
+1. Subir el número de `VERSION` en `config/sistema.conf`.
+2. Escribir las novedades en `docs/novedades/<versión>.md`.
+3. Subir una etiqueta con ese número: `git tag v0.9 && git push origin v0.9`.
+
+GitHub arma el paquete y lo publica. Se aplica con
+`herramientas/aplicar-actualizacion.sh`: instala los programas que falten de
+`config/paquetes/`, copia `sistema/` y quita los archivos propios que ya no estén.
+No desinstala programas ni actualiza Blood u OpenCode.
+
+La descarga se comprueba con la suma que publica GitHub. Eso detecta archivos
+dañados, pero no protege si alguien entra a la cuenta de GitHub: conviene tenerla
+con verificación en dos pasos, porque lo publicado llega a todas las PC.
+
 ## Cómo está organizado
 
 - `sistema/` se copia tal cual sobre la raíz del sistema. Los textos `@NOMBRE@`,

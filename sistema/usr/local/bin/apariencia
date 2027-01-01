@@ -94,6 +94,19 @@ class Apariencia(Gtk.ApplicationWindow):
         otra = Gtk.Button(label="Usar una imagen propia…", halign=Gtk.Align.START, margin_top=6)
         otra.connect("clicked", self.elegir_imagen)
         caja.add(otra)
+
+        noche = Gtk.Box(spacing=12, margin_top=8)
+        textos = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+        titulo = Gtk.Label(label="Luz nocturna", xalign=0)
+        titulo.get_style_context().add_class("titulo")
+        textos.add(titulo)
+        textos.add(Gtk.Label(label="Colores cálidos de 20 a 7 h, para cansar menos la vista", xalign=0))
+        noche.add(textos)
+        llave = Gtk.Switch(valign=Gtk.Align.CENTER, active=subprocess.run(["luz-nocturna", "estado"]).returncode == 0)
+        llave.connect("notify::active", lambda s, _: subprocess.run(
+            ["luz-nocturna", "encender" if s.get_active() else "apagar"]))
+        noche.pack_end(llave, False, False, 0)
+        caja.add(noche)
         caja.show_all()
 
     def seccion(self, caja, titulo, opciones, actual, aplicar, sentido):

@@ -1,0 +1,82 @@
+#!/usr/bin/python3 -I
+"""Baja la última versión de @NOMBRE@, la comprueba y la aplica. Lo abre
+"actualizar-sistema" con permisos de administrador; escribe el avance en pantalla."""
+import fcntl
+import hashlib
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import urllib.request
+
+sys.path.insert(0, "/usr/local/lib/escritorio")
+import versiones  # noqa: E402
+
+MARCA = "Antes de actualizar @NOMBRE@"
+
+
+def paso(mensaje):
+    print(f"== {mensaje}", flush=True)
+
+
+def guardar_punto():
+    """Punto para volver atrás. Ocupa casi lo mismo que el sistema: si no hay lugar, se sigue sin él."""
+    disco = shutil.disk_usage("/")
+    if disco.free < disco.used * 1.3:
+        paso("Sin lugar en el disco para guardar un punto de restauración; se sigue sin él")
+        return
+    paso("Guardando un punto de restauración (puede tardar varios minutos)")
+    if subprocess.run(["timeshift", "--create", "--scripted", "--comments", MARCA]).returncode:
+        paso("No se pudo guardar el punto de restauración; se sigue sin él")
+        return
+    # Queda solo el último de los automáticos; los que hizo la persona no se tocan
+    lista = subprocess.run(["timeshift", "--list", "--scripted"], capture_output=True, text=True).stdout
+    propios = re.findall(rf"(\d{{4}}-\d\d-\d\d_\d\d-\d\d-\d\d).*{re.escape(MARCA)}", lista)
+    for viejo in sorted(propios)[:-1]:
+        subprocess.run(["timeshift", "--delete", "--scripted", "--snapshot", viejo])
+
+
+def main():
+    if os.geteuid():
+        sys.exit("Hay que ejecutarlo como administrador.")
+    if versiones.en_vivo():
+        sys.exit("La sesión desde el USB no se puede actualizar.")
+    cerrojo = open("/run/instalar-actualizacion.lock", "w")
+    try:
+        fcntl.flock(cerrojo, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        sys.exit("Ya hay una actualización en marcha.")
+    paso("Buscando la versión nueva")
+    datos = versiones.nueva()
+    if not datos:
+        paso("Ya está al día")
+        return
+    if not re.fullmatch(r"[0-9a-f]{64}", datos["suma"]):
+        sys.exit("La versión publicada no trae su suma de comprobación; no se instala.")
+    with tempfile.TemporaryDirectory(dir="/var/tmp") as carpeta:
+        paso(f"Bajando la versión {datos['version']}")
+        archivo, suma = f"{carpeta}/paquete.tar.gz", hashlib.sha256()
+        with urllib.request.urlopen(datos["url"], timeout=60) as r, open(archivo, "wb") as f:
+            while bloque := r.read(1 << 20):
+                suma.update(bloque)
+                f.write(bloque)
+        if suma.hexdigest() != datos["suma"]:
+            sys.exit("La descarga llegó dañada; no se cambió nada. Probá de nuevo.")
+        with tarfile.open(archivo) as t:
+            t.extractall(f"{carpeta}/nueva", filter="tar")
+        guardar_punto()
+        paso("Instalando (no apagues la PC)")
+        r = subprocess.run(["/bin/bash", f"{carpeta}/nueva/herramientas/aplicar-actualizacion.sh"],
+                           stdin=subprocess.DEVNULL, stderr=subprocess.STDOUT)
+        if r.returncode:
+            sys.exit("La instalación no terminó. Se puede volver a intentar.")
+    paso(f"Listo: @NOMBRE@ {datos['version']}. Reiniciá la PC para terminar")
+
+
+try:
+    main()
+except (OSError, ValueError, KeyError, tarfile.TarError) as error:
+    sys.exit(f"No se pudo actualizar: {error}")

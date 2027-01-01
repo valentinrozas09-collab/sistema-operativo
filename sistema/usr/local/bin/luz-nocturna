@@ -1,0 +1,14 @@
+#!/bin/sh
+# Tonos cálidos de noche. Uso: luz-nocturna encender|apagar|estado
+# Queda encendida en los próximos inicios. Los horarios están en luz-nocturna.conf.
+conf=/usr/local/share/luz-nocturna.conf
+inicio="${XDG_CONFIG_HOME:-$HOME/.config}/autostart/luz-nocturna.desktop"
+case "$1" in
+    encender)
+        mkdir -p "$(dirname "$inicio")"
+        printf '[Desktop Entry]\nType=Application\nName=Luz nocturna\nExec=redshift -c %s\nNoDisplay=true\n' "$conf" > "$inicio"
+        pgrep -u "$(id -u)" -x redshift >/dev/null || setsid -f redshift -c "$conf" >/dev/null 2>&1 ;;
+    apagar) rm -f "$inicio"; pkill -u "$(id -u)" -x redshift || true ;;   # al cerrarse repone los colores
+    estado) [ -e "$inicio" ] ;;
+    *) echo "Uso: luz-nocturna encender|apagar|estado" >&2; exit 2 ;;
+esac

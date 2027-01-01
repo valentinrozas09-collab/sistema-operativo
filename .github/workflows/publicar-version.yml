@@ -1,0 +1,32 @@
+name: Publicar versión
+
+# Al subir una etiqueta "v0.9" publica el paquete que bajan los sistemas ya
+# instalados. La etiqueta tiene que coincidir con VERSION en config/sistema.conf.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Armar y publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ETIQUETA: ${{ github.ref_name }}
+        run: |
+          . config/sistema.conf
+          [ "v$VERSION" = "$ETIQUETA" ] || { echo "VERSION es $VERSION y la etiqueta, $ETIQUETA" >&2; exit 1; }
+          herramientas/empaquetar-actualizacion.sh
+          notas="docs/novedades/$VERSION.md"
+          [ -e "$notas" ] || { echo "Falta $notas: es lo que lee cada persona antes de actualizar" >&2; exit 1; }
+          gh release create "$ETIQUETA" --verify-tag --title "$NOMBRE $VERSION" --notes-file "$notas" \
+            salida/"$ID-actualizacion-$VERSION".tar.gz*

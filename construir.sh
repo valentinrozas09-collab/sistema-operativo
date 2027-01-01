@@ -16,6 +16,8 @@ set -euo pipefail
 AQUI="$(cd "$(dirname "$0")" && pwd)"
 # shellcheck source=config/sistema.conf
 . "$AQUI/config/sistema.conf"
+# shellcheck source=herramientas/copiar-sistema.sh
+. "$AQUI/herramientas/copiar-sistema.sh"
 
 TRABAJO="${TRABAJO:-$AQUI/trabajo}"
 SALIDA="${SALIDA:-$AQUI/salida}"
@@ -215,20 +217,7 @@ FIN
 etapa_personalizar() {
     aviso "Escritorio y configuración"
     montar
-    cp -a --no-preserve=ownership "$AQUI/sistema/." "$RAIZ/"
-
-    # Reemplaza @NOMBRE@, @ID@, etc. en los archivos copiados desde sistema/
-    local nav_escritorio
-    case "$NAVEGADOR" in
-        epiphany) nav_escritorio="org.gnome.Epiphany.desktop" ;;
-        firefox) nav_escritorio="firefox.desktop" ;;
-    esac
-    (cd "$AQUI/sistema" && find . -type f -exec grep -lZ '@[A-Z_]\+@' {} +) | while IFS= read -r -d '' f; do
-        sed -i -e "s|@NOMBRE@|$NOMBRE|g" -e "s|@ID@|$ID|g" -e "s|@VERSION@|$VERSION|g" \
-            -e "s|@IDIOMA@|$IDIOMA|g" -e "s|@TECLADO@|$TECLADO|g" \
-            -e "s|@ZONA_REGION@|${ZONA_HORARIA%%/*}|g" -e "s|@ZONA_CIUDAD@|${ZONA_HORARIA#*/}|g" \
-            -e "s|@NAVEGADOR_ESCRITORIO@|$nav_escritorio|g" "$RAIZ/$f"
-    done
+    copiar_sistema "$AQUI/sistema" "$RAIZ"
 
     cp "$AQUI/herramientas/generar-aspecto.py" "$RAIZ/tmp/aspecto.py"
     dentro python3 -I /tmp/aspecto.py "$ID"

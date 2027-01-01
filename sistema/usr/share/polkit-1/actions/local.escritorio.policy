@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <action id="local.escritorio.actualizar">
+    <description>Actualizar @NOMBRE@</description>
+    <message>Para actualizar @NOMBRE@ hace falta tu contraseña</message>
+    <icon_name>actualizar-sistema</icon_name>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin</allow_active></defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/local/sbin/instalar-actualizacion</annotate>
+  </action>
+  <action id="local.escritorio.controladores">
+    <description>Instalar controladores</description>
+    <message>Para instalar controladores hace falta tu contraseña</message>
+    <icon_name>controladores</icon_name>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin</allow_active></defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/local/sbin/instalar-controladores</annotate>
+  </action>
+</policyconfig>

@@ -32,6 +32,13 @@
     </property>
   </property>
   <property name="plugins" type="empty">
+    <!-- Lo copiado no se guarda en el disco: puede haber contraseñas -->
+    <property name="clipman" type="empty">
+      <property name="settings" type="empty">
+        <property name="save-on-quit" type="bool" value="false"/>
+        <property name="max-texts-in-history" type="uint" value="25"/>
+      </property>
+    </property>
     <property name="plugin-1" type="string" value="whiskermenu">
       <property name="button-title" type="string" value="Programas"/>
       <property name="button-icon" type="string" value="@ID@-menu"/>
