@@ -23,7 +23,7 @@ def avisar():
     with open(marca, "w", encoding="utf-8"):
         pass
     if datos:
-        r = subprocess.run(["notify-send", "-i", "actualizar-sistema", "-A", "ver=Ver", "-t", "0",
+        r = subprocess.run(["notify-send", "-i", "actualizar-sistema", "-A", "ver=Ver", "-t", "30000",
                             f"Hay una versión nueva: @NOMBRE@ {datos['version']}",
                             "Se instala sin perder documentos ni preferencias."], capture_output=True, text=True)
         if r.stdout.strip() == "ver":
