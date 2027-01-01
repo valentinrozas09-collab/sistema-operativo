@@ -44,6 +44,10 @@ def main():
         sys.exit("Hay que ejecutarlo como administrador.")
     if versiones.en_vivo():
         sys.exit("La sesión desde el USB no se puede actualizar.")
+    if "--sin-suspender" not in sys.argv:
+        # Una PC que se suspende o se apaga a mitad de camino quedaría a medio cambiar
+        os.execvp("systemd-inhibit", ["systemd-inhibit", "--what=sleep:shutdown:idle", "--who=@NOMBRE@",
+                                      "--why=Actualización en marcha", "--mode=block", __file__, "--sin-suspender"])
     cerrojo = open("/run/instalar-actualizacion.lock", "w")
     try:
         fcntl.flock(cerrojo, fcntl.LOCK_EX | fcntl.LOCK_NB)
