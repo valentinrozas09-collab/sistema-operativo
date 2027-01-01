@@ -130,6 +130,7 @@ renombrar xfce4-screenshooter "Captura de pantalla"
 renombrar org.gnome.DejaDup "Copias de seguridad"
 renombrar timeshift-gtk "Volver atrás el sistema"
 renombrar xfce4-clipman "Historial de lo copiado"
+sed -i "s/^Exec=.*/Exec=historial-copiado/" "$propios/xfce4-clipman.desktop"
 
 # --- Programación ---
 # Blood busca estos programas por su nombre sin versión

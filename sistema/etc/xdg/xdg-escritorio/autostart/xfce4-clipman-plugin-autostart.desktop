@@ -3,6 +3,6 @@ Type=Application
 Name=Historial de lo copiado
 # Xfce lo trae apagado y suma los dos archivos: hay que decirle que no
 Hidden=false
-Exec=xfce4-clipman
+Exec=historial-copiado --servicio
 OnlyShowIn=XFCE;
 NoDisplay=true

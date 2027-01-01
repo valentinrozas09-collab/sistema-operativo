@@ -6,7 +6,7 @@
       <property name="Super_L" type="string" value="xfce4-popup-whiskermenu"/>
       <property name="&lt;Super&gt;e" type="string" value="thunar"/>
       <property name="&lt;Super&gt;l" type="string" value="xflock4"/>
-      <property name="&lt;Super&gt;v" type="string" value="xfce4-clipman-history"/>
+      <property name="&lt;Super&gt;v" type="string" value="historial-copiado"/>
     </property>
   </property>
   <property name="xfwm4" type="empty">

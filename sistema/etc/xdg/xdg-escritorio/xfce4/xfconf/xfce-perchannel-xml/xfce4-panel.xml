@@ -32,10 +32,10 @@
     </property>
   </property>
   <property name="plugins" type="empty">
-    <!-- Lo copiado no se guarda en el disco: puede haber contraseñas -->
+    <!-- La ventana del historial solo ve lo guardado; historial-copiado lo deja en memoria, no en el disco -->
     <property name="clipman" type="empty">
       <property name="settings" type="empty">
-        <property name="save-on-quit" type="bool" value="false"/>
+        <property name="save-on-quit" type="bool" value="true"/>
         <property name="max-texts-in-history" type="uint" value="25"/>
       </property>
     </property>
