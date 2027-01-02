@@ -1,0 +1,85 @@
+#!/usr/bin/python3 -I
+"""Primeros pasos. Se abre sola la primera vez (--inicio) y queda en el menú."""
+import os
+import subprocess
+import sys
+
+import gi
+
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gdk, Gio, Gtk  # noqa: E402
+
+MARCA = os.path.expanduser("~/.config/bienvenida-vista")
+EN_VIVO = os.path.exists("/cdrom/casper/filesystem.squashfs")
+
+if "--inicio" in sys.argv and os.path.exists(MARCA):
+    sys.exit()
+
+# ícono, título, explicación, programa
+PASOS = [
+    ("apariencia", "Elegí cómo se ve", "Tono de azul, fondo de pantalla y luz nocturna.", ["apariencia"]),
+    ("org.gnome.DejaDup", "Protegé tus documentos", "Copias automáticas en un disco externo o en la red.", ["deja-dup"]),
+    ("org.gnome.Software", "Sumá programas", "La Tienda, con los de Ubuntu y los de Flathub.", ["gnome-software"]),
+    ("gemini", "Preguntale a Gemini", "El asistente de Google, con tu cuenta.", ["gemini"]),
+    ("controladores", "Revisá los controladores", "Útil si la PC tiene placa de video NVIDIA.", ["controladores"]),
+    ("actualizar-sistema", "Mantené @NOMBRE@ al día", "Te avisa cuando hay una versión nueva.", ["actualizar-sistema"]),
+]
+if EN_VIVO:
+    # Desde el USB no se guarda nada: lo que sirve es probar e instalar
+    PASOS = [("system-software-install", "Instalá @NOMBRE@ en la PC", "Mientras tanto lo podés probar sin cambiar nada.",
+              ["instalar-sistema"])] + [p for p in PASOS if p[3][0] in ("apariencia", "gemini", "controladores")]
+
+
+class Bienvenida(Gtk.ApplicationWindow):
+    def __init__(self, app):
+        super().__init__(application=app, title="Bienvenida", icon_name="bienvenida", resizable=False)
+        self.set_position(Gtk.WindowPosition.CENTER)
+        caja = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4, border_width=22)
+        self.add(caja)
+        encabezado = Gtk.Box(spacing=16, margin_bottom=10)
+        caja.add(encabezado)
+        encabezado.add(Gtk.Image(icon_name="@ID@", pixel_size=56))
+        textos = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, valign=Gtk.Align.CENTER)
+        encabezado.add(textos)
+        textos.add(Gtk.Label(label="<span size='x-large' weight='600'>Te damos la bienvenida a @NOMBRE@</span>",
+                             use_markup=True, xalign=0))
+        self.red = Gtk.Label(xalign=0)
+        textos.add(self.red)
+        monitor = Gio.NetworkMonitor.get_default()
+        monitor.connect("network-changed", lambda *_: self.estado_red(monitor))
+        self.estado_red(monitor)
+        for icono, titulo, detalle, programa in PASOS:
+            boton = Gtk.Button(relief=Gtk.ReliefStyle.NONE)
+            boton.get_style_context().add_class("paso")
+            fila = Gtk.Box(spacing=14, margin=4)
+            fila.add(Gtk.Image(icon_name=icono, pixel_size=40))
+            texto = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=1, valign=Gtk.Align.CENTER)
+            texto.add(Gtk.Label(label=f"<b>{titulo}</b>", use_markup=True, xalign=0))
+            texto.add(Gtk.Label(label=detalle, xalign=0))
+            fila.add(texto)
+            fila.pack_end(Gtk.Image(icon_name="go-next-symbolic"), False, False, 0)
+            boton.add(fila)
+            boton.connect("clicked", lambda _, p: subprocess.Popen(p, start_new_session=True), programa)
+            caja.add(boton)
+        caja.add(Gtk.Label(label="Para volver a verla: Programas → Bienvenida.", xalign=0, margin_top=10))
+        caja.show_all()
+
+    def estado_red(self, monitor):
+        self.red.set_text("Hay conexión a internet." if monitor.get_network_available() else
+                          "Sin internet: elegí tu wifi en el ícono de red, arriba a la derecha.")
+
+
+def activar(app):
+    css = Gtk.CssProvider()
+    css.load_from_data(b".paso, .paso:hover { color: @theme_fg_color; font-weight: normal; }")
+    Gtk.StyleContext.add_provider_for_screen(
+        Gdk.Screen.get_default(), css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+    os.makedirs(os.path.dirname(MARCA), exist_ok=True)
+    with open(MARCA, "w", encoding="utf-8"):
+        pass
+    (app.get_active_window() or Bienvenida(app)).present()
+
+
+aplicacion = Gtk.Application(application_id="local.bienvenida")
+aplicacion.connect("activate", activar)
+sys.exit(aplicacion.run())

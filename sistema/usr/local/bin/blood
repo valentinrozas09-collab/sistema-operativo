@@ -1,0 +1,11 @@
+#!/bin/sh
+# Ejecuta Blood. Si el usuario instaló una versión más nueva con "blood update",
+# usa esa; si no, la que viene con el sistema.
+if ! grep -qw avx2 /proc/cpuinfo; then
+    echo "Blood no funciona en esta PC: necesita un procesador con AVX2 (la mayoría" >&2
+    echo "de los fabricados desde 2013-2015). Podés programar en Python sin problemas." >&2
+    exit 1
+fi
+propio="$HOME/.blood/bin/blood"
+[ -x "$propio" ] && exec "$propio" "$@"
+exec /opt/blood/blood "$@"

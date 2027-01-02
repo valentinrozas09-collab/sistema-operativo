@@ -1,0 +1,20 @@
+#!/bin/sh
+# Lo usan los botones del editor: "blood check" y "blood test" necesitan que el
+# archivo pertenezca a un proyecto; si está suelto, explica qué hacer.
+archivo="$(realpath "$2")"
+cd "$(dirname "$archivo")" || exit 1
+carpeta="$PWD"
+while [ "$carpeta" != / ]; do
+    if [ -e "$carpeta/package.blood" ] || [ -e "$carpeta/workspace.blood" ]; then
+        # Los errores nombran archivos desde la raíz del proyecto; el editor
+        # reconoce este aviso y así abre el archivo correcto al hacer clic
+        [ "$carpeta" = "$PWD" ] || echo "make: Entering directory '$carpeta'"
+        # Con el nombre a secas: si recibe una ruta (aun "./"), Blood carga de nuevo
+        # toda su biblioteca, tarda mucho más y usa unos 250 MB
+        exec blood "$1" "$(basename "$archivo")"
+    fi
+    carpeta="$(dirname "$carpeta")"
+done
+echo "Este archivo está suelto: se puede ejecutar (F5), pero no comprobar ni probar."
+echo "Para eso, creá un proyecto desde el menú de programas: «Nuevo programa»."
+exit 1

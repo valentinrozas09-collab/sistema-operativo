@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Monitor del sistema
+Comment=Memoria, procesador, temperatura, internet y programas que más consumen
+Exec=monitor-recursos
+Icon=utilities-system-monitor
+Categories=System;Monitor;
+Keywords=memoria;ram;cpu;procesador;temperatura;batería;red;consumo;

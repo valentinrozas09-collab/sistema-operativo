@@ -1,0 +1,23 @@
+# La Tienda no queda abierta en segundo plano, para ahorrar memoria, así que los
+# programas de Flathub se actualizan desde acá.
+[Unit]
+Description=Actualiza los programas de Flathub
+After=network-online.target NetworkManager.service
+# Sin programas de Flathub instalados no hay nada que hacer
+ConditionDirectoryNotEmpty=/var/lib/flatpak/app
+# Sin internet se reintenta cada media hora, hasta cuatro veces
+StartLimitIntervalSec=6h
+StartLimitBurst=5
+
+[Service]
+Type=oneshot
+# Espera la conexión hasta cinco minutos. Si es medida (por ejemplo, la de un
+# celular), no se gastan datos.
+ExecCondition=/bin/sh -c 'nm-online -q -t 300; ! busctl get-property org.freedesktop.NetworkManager /org/freedesktop/NetworkManager org.freedesktop.NetworkManager Metered | grep -q "u [13]"'
+# Flatpak no da error si falta internet: sin esto no se reintentaría
+ExecStartPre=/usr/bin/nm-online -q -x
+ExecStart=/usr/bin/flatpak update --system --noninteractive
+Restart=on-failure
+RestartSec=30min
+Nice=19
+IOSchedulingClass=idle

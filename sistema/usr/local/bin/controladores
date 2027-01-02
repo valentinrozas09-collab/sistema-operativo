@@ -1,0 +1,56 @@
+#!/usr/bin/python3 -I
+"""Muestra e instala los controladores que recomienda Ubuntu para esta PC (NVIDIA y algunas placas de wifi)."""
+import sys
+
+sys.path.insert(0, "/usr/local/lib/escritorio")
+from tarea import VentanaTarea, en_segundo_plano  # noqa: E402
+from gi.repository import Gtk  # noqa: E402
+
+INSTALAR = "/usr/local/sbin/instalar-controladores"
+
+
+def buscar():
+    from UbuntuDrivers import detect
+    faltan, estan = [], []
+    for equipo in detect.system_device_drivers().values():
+        nombre = " ".join(filter(None, (equipo.get("vendor"), equipo.get("model")))) or "Dispositivo"
+        for paquete, d in equipo["drivers"].items():
+            if d.get("recommended") and not d.get("builtin"):
+                (estan if paquete in instalados() else faltan).append(f"• {nombre}: {paquete}")
+    return faltan, estan
+
+
+def instalados():
+    import apt_pkg
+    apt_pkg.init()
+    return {p.name for p in apt_pkg.Cache(None).packages if p.current_ver}
+
+
+class Controladores(VentanaTarea):
+    def __init__(self, app):
+        super().__init__(app, "Controladores", "controladores", "Instalar los recomendados")
+        self.boton.connect("clicked", lambda _: self.ejecutar(INSTALAR, "Instalando controladores", self.terminado))
+        self.mostrar("Revisando esta PC…")
+        self.esperar(True)
+        en_segundo_plano(buscar, self.encontrado)
+
+    def encontrado(self, resultado, error):
+        self.esperar(False)
+        faltan, estan = resultado or ([], [])
+        if error:
+            self.mostrar("No se pudo revisar la PC", str(error))
+        elif faltan:
+            self.mostrar("Hay controladores recomendados", "\n".join(faltan) +
+                         "\n\nMejoran el rendimiento, pero son cerrados: los hace el fabricante.", boton=True)
+        elif estan:
+            self.mostrar("Los controladores ya están instalados", "\n".join(estan))
+        else:
+            self.mostrar("No hace falta instalar nada", "Los controladores de esta PC ya vienen incluidos.")
+
+    def terminado(self, bien, ultima):
+        self.mostrar("Controladores instalados" if bien else "No se pudieron instalar", ultima, boton=not bien)
+
+
+aplicacion = Gtk.Application(application_id="local.controladores")
+aplicacion.connect("activate", lambda a: (a.get_active_window() or Controladores(a)).present())
+sys.exit(aplicacion.run())

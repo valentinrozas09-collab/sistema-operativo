@@ -1,0 +1,9 @@
+#!/bin/sh
+# Abre Gemini en su propia ventana. Google no lo ofrece para Linux y no permite
+# iniciar sesión desde navegadores incrustados, así que se usa Firefox sin sus
+# barras y con un perfil aparte.
+perfil="$HOME/.local/share/gemini"
+mkdir -p "$perfil/chrome"
+cp /usr/local/share/gemini/user.js "$perfil/"
+cp /usr/local/share/gemini/userChrome.css "$perfil/chrome/"
+exec con-limite 2G firefox --profile "$perfil" --class gemini --name gemini https://gemini.google.com/app

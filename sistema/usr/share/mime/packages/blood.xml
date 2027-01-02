@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="text/x-blood">
+    <comment>Programa en Blood</comment>
+    <sub-class-of type="text/plain"/>
+    <glob pattern="*.blood"/>
+  </mime-type>
+</mime-info>

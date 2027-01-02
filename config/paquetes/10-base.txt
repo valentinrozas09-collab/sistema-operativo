@@ -1,0 +1,54 @@
+# Núcleo, arranque y servicios mínimos
+linux-image-generic
+linux-firmware
+firmware-sof-signed
+initramfs-tools
+casper
+systemd-sysv
+systemd-resolved
+systemd-timesyncd
+dbus-user-session
+libpam-systemd
+sudo
+locales
+console-setup
+keyboard-configuration
+tzdata
+ca-certificates
+curl
+nano
+ncurses-bin
+less
+bash-completion
+command-not-found
+man-db
+pciutils
+usbutils
+unattended-upgrades
+ubuntu-drivers-common
+# Memoria: compresión en RAM y protección para que la PC no se cuelgue
+systemd-zram-generator
+earlyoom
+ufw
+
+# Arranque BIOS y UEFI (con Secure Boot). grub-pc-bin convive con el de EFI.
+grub-common
+grub2-common
+grub-pc-bin
+grub-efi-amd64
+grub-efi-amd64-bin
+grub-efi-amd64-signed
+shim-signed
+efibootmgr
+os-prober
+plymouth
+plymouth-label
+plymouth-theme-spinner
+
+# Discos
+ntfs-3g
+exfatprogs
+dosfstools
+btrfs-progs
+e2fsprogs
+cryptsetup-initramfs

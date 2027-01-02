@@ -1,0 +1,10 @@
+# Editor y herramientas para programar. Blood se descarga aparte (construir.sh).
+geany
+python3
+# Clang 22 comparte LLVM con los controladores de video: suma menos disco que
+# la versión predeterminada
+clang-22
+lld-22
+# "python" a secas (lo usa el editor) y entornos para instalar bibliotecas
+python-is-python3
+python3-venv

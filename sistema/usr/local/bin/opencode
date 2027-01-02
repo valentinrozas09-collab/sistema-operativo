@@ -1,0 +1,7 @@
+#!/bin/sh
+# Ejecuta OpenCode: la versión que bajó el usuario con "actualizar-asistentes"
+# o, si no hay, la que viene con el sistema.
+export OPENCODE_DISABLE_AUTOUPDATE=1
+propio="$HOME/.local/share/asistentes/opencode/bin/opencode"
+[ -x "$propio" ] || propio=/opt/asistentes/opencode/bin/opencode
+exec con-limite 2G "$propio" "$@"

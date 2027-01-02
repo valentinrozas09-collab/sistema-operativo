@@ -1,0 +1,6 @@
+#!/bin/sh
+# Abre el instalador con permisos de administrador (en la sesión en vivo el
+# usuario no tiene contraseña). Dibuja sin 3D para no depender de la placa de video.
+xhost +si:localuser:root >/dev/null 2>&1
+exec sudo --preserve-env=DISPLAY,XAUTHORITY,LANG,XDG_RUNTIME_DIR \
+    env QT_QPA_PLATFORM=xcb QT_QUICK_BACKEND=software calamares

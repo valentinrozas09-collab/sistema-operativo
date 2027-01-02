@@ -1,0 +1,6 @@
+#!/bin/sh
+# Instala los controladores recomendados para esta PC.
+export DEBIAN_FRONTEND=noninteractive LC_ALL=C.UTF-8
+echo "== Buscando y bajando los controladores recomendados"
+apt-get update && ubuntu-drivers install || { echo "No se pudieron instalar. Revisá la conexión a internet." >&2; exit 1; }
+echo "== Listo. Reiniciá la PC para empezar a usarlos"

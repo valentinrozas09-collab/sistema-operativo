@@ -1,0 +1,27 @@
+[net.launchpad.plank.dock.settings]
+theme='Escritorio'
+icon-size=48
+zoom-enabled=true
+zoom-percent=130
+hide-mode='window-dodge'
+show-dock-item=false
+dock-items=['archivos.dockitem', 'navegador.dockitem', 'documentos.dockitem', 'fotos.dockitem', 'videos.dockitem', 'programar.dockitem', 'gemini.dockitem', 'tienda.dockitem', 'ajustes.dockitem', 'papelera.dockitem']
+
+[org.gnome.desktop.interface]
+gtk-theme='Escritorio-Azul'
+icon-theme='Escritorio-Azul'
+cursor-theme='Bibata-Modern-Classic'
+font-name='Sora 10'
+color-scheme='prefer-dark'
+
+# Avisa a Firefox, la Tienda y otros que el escritorio es oscuro
+[org.x.apps.portal]
+color-scheme='prefer-dark'
+accent-rgb='#4a8df8'
+
+[org.gnome.desktop.wm.preferences]
+button-layout='close,minimize,maximize:'
+
+[org.gnome.software]
+download-updates=false
+first-run=false

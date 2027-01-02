@@ -1,0 +1,55 @@
+name: Construir ISO
+
+# Se ejecuta al cambiar la receta. El botón "Run workflow" aparece recién
+# cuando este archivo está en la rama principal.
+on:
+  push:
+    paths:
+      - construir.sh
+      - config/**
+      - herramientas/**
+      - sistema/**
+      - .github/workflows/construir-iso.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Si llega un cambio nuevo, se cancela la construcción anterior de esa rama
+concurrency:
+  group: iso-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  iso:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Instalar herramientas
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            debootstrap squashfs-tools xorriso dosfstools mtools curl gpg openssl
+
+      - name: Construir
+        run: |
+          df -h /
+          sudo ./construir.sh
+
+      - name: Comprobar el resultado
+        run: |
+          cd salida
+          ls -lh
+          sha256sum -c ./*.sha256
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: argentum-iso
+          path: salida/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0

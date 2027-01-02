@@ -1,0 +1,17 @@
+#!/bin/sh
+# Solo actúa al arrancar desde el USB: deja el instalador a mano en el
+# escritorio y evita que la pantalla se apague o se bloquee durante la
+# instalación. No llega al sistema instalado.
+[ -e /cdrom/casper/filesystem.squashfs ] || exit 0
+
+xfconf-query -c xfce4-screensaver -p /saver/enabled -n -t bool -s false
+xfconf-query -c xfce4-screensaver -p /lock/enabled -n -t bool -s false
+xfconf-query -c xfce4-power-manager -p /xfce4-power-manager/presentation-mode -n -t bool -s true
+xset s off -dpms
+
+escritorio="$(xdg-user-dir DESKTOP)"
+mkdir -p "$escritorio"
+acceso="$escritorio/instalar.desktop"
+cp /usr/share/applications/instalar-sistema.desktop "$acceso"
+chmod +x "$acceso"
+gio set -t string "$acceso" metadata::xfce-exe-checksum "$(sha256sum "$acceso" | cut -d' ' -f1)"

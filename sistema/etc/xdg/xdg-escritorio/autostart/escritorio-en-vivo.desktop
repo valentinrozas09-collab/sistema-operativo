@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Preparar la sesión en vivo
+Exec=/usr/local/bin/sesion-en-vivo
+TryExec=/usr/local/bin/sesion-en-vivo
+OnlyShowIn=XFCE;
+NoDisplay=true

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfce4-panel" version="1.0">
+  <property name="configver" type="int" value="2"/>
+  <property name="panels" type="array">
+    <value type="int" value="1"/>
+    <property name="dark-mode" type="bool" value="true"/>
+    <property name="panel-1" type="empty">
+      <!-- Barra superior, ancho completo y fija -->
+      <property name="position" type="string" value="p=6;x=0;y=0"/>
+      <property name="length" type="double" value="100"/>
+      <property name="position-locked" type="bool" value="true"/>
+      <property name="size" type="uint" value="32"/>
+      <property name="icon-size" type="uint" value="16"/>
+      <property name="background-style" type="uint" value="1"/>
+      <property name="background-rgba" type="array">
+        <value type="double" value="0.082"/>
+        <value type="double" value="0.09"/>
+        <value type="double" value="0.106"/>
+        <value type="double" value="1"/>
+      </property>
+      <property name="plugin-ids" type="array">
+        <value type="int" value="1"/>
+        <value type="int" value="8"/>
+        <value type="int" value="2"/>
+        <value type="int" value="9"/>
+        <value type="int" value="3"/>
+        <value type="int" value="4"/>
+        <value type="int" value="5"/>
+        <value type="int" value="6"/>
+        <value type="int" value="7"/>
+      </property>
+    </property>
+  </property>
+  <property name="plugins" type="empty">
+    <!-- La ventana del historial solo ve lo guardado; historial-copiado lo deja en memoria, no en el disco -->
+    <property name="clipman" type="empty">
+      <property name="settings" type="empty">
+        <property name="save-on-quit" type="bool" value="true"/>
+        <property name="max-texts-in-history" type="uint" value="25"/>
+      </property>
+    </property>
+    <property name="plugin-1" type="string" value="whiskermenu">
+      <property name="button-title" type="string" value="Programas"/>
+      <property name="button-icon" type="string" value="@ID@-menu"/>
+      <property name="show-button-title" type="bool" value="true"/>
+      <property name="show-button-icon" type="bool" value="true"/>
+      <property name="launcher-show-description" type="bool" value="false"/>
+      <property name="launcher-icon-size" type="int" value="3"/>
+      <property name="category-icon-size" type="int" value="-1"/>
+      <property name="view-mode" type="int" value="0"/>
+      <property name="position-search-alternate" type="bool" value="true"/>
+      <property name="position-commands-alternate" type="bool" value="false"/>
+      <property name="menu-width" type="int" value="660"/>
+      <property name="menu-height" type="int" value="560"/>
+      <property name="favorites" type="array">
+        <value type="string" value="@NAVEGADOR_ESCRITORIO@"/>
+        <value type="string" value="thunar.desktop"/>
+        <value type="string" value="libreoffice-writer.desktop"/>
+        <value type="string" value="libreoffice-calc.desktop"/>
+        <value type="string" value="org.gnome.gThumb.desktop"/>
+        <value type="string" value="io.github.celluloid_player.Celluloid.desktop"/>
+        <value type="string" value="galculator.desktop"/>
+        <value type="string" value="org.gnome.Software.desktop"/>
+        <value type="string" value="xfce-settings-manager.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-2" type="string" value="separator">
+      <property name="expand" type="bool" value="true"/>
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-3" type="string" value="systray">
+      <property name="square-icons" type="bool" value="true"/>
+      <property name="symbolic-icons" type="bool" value="true"/>
+    </property>
+    <property name="plugin-4" type="string" value="pulseaudio">
+      <property name="enable-keyboard-shortcuts" type="bool" value="true"/>
+      <property name="show-notifications" type="uint" value="1"/>
+    </property>
+    <property name="plugin-5" type="string" value="power-manager-plugin"/>
+    <property name="plugin-6" type="string" value="notification-plugin"/>
+    <property name="plugin-7" type="string" value="clock">
+      <property name="mode" type="uint" value="2"/>
+      <property name="digital-layout" type="uint" value="3"/>
+      <property name="digital-time-format" type="string" value="%a %-d %b  %H:%M "/>
+      <property name="digital-time-font" type="string" value="Sora 10"/>
+      <property name="tooltip-format" type="string" value="%A %-d de %B de %Y"/>
+    </property>
+    <!-- Escritorios: un botón numerado por cada uno -->
+    <property name="plugin-8" type="string" value="pager">
+      <property name="miniature-view" type="bool" value="false"/>
+      <property name="numbering" type="bool" value="false"/>
+      <property name="workspace-scrolling" type="bool" value="false"/>
+    </property>
+    <!-- Procesador, memoria y temperatura; un clic abre el monitor -->
+    <property name="plugin-9" type="string" value="genmon">
+      <property name="command" type="string" value="recursos-barra"/>
+      <property name="use-label" type="bool" value="false"/>
+      <property name="update-period" type="uint" value="3000"/>
+      <property name="enable-single-row" type="bool" value="true"/>
+      <property name="font" type="string" value="Sora 10"/>
+    </property>
+  </property>
+</channel>

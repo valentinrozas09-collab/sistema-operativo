@@ -1,0 +1,9 @@
+#!/bin/sh
+# Historial de lo copiado. La ventana lo lee de un archivo que escribe el
+# servicio: queda en la memoria y se borra al cerrar la sesión, porque puede
+# haber contraseñas.
+[ -n "$XDG_RUNTIME_DIR" ] && export XDG_CACHE_HOME="$XDG_RUNTIME_DIR/copiado"
+case "$1" in
+  --servicio) exec xfce4-clipman ;;
+  *) exec xfce4-clipman-history ;;
+esac

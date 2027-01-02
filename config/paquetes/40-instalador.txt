@@ -1,0 +1,6 @@
+# Solo para la sesión en vivo: se desinstalan al terminar la instalación
+calamares
+squashfs-tools
+rsync
+gdisk
+parted

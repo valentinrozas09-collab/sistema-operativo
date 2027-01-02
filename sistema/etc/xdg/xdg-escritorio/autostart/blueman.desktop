@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Bluetooth
+# Solo ocupa memoria si la PC tiene Bluetooth
+Exec=sh -c 'ls /sys/class/bluetooth/* >/dev/null 2>&1 && exec blueman-applet'
+NoDisplay=true

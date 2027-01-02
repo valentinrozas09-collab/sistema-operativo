@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Gemini
+Comment=Asistente de IA de Google, con tu cuenta
+Exec=gemini
+Icon=gemini
+StartupWMClass=gemini
+Categories=Network;
+Keywords=ia;inteligencia;artificial;asistente;chat;google;

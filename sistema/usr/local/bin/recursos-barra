@@ -1,0 +1,47 @@
+#!/bin/sh
+# Texto del indicador de la barra: procesador, memoria y temperatura.
+# Corre cada pocos segundos, así que solo lee archivos y no lanza otros programas.
+
+# Procesador: diferencia con la lectura anterior
+read -r _ us ni si oc io ir so st _ < /proc/stat
+total=$((us + ni + si + oc + io + ir + so + st)); ocioso=$((oc + io))
+total0=0; ocioso0=0; previo="${XDG_RUNTIME_DIR:-/nada}/recursos-barra"
+[ -r "$previo" ] && read -r total0 ocioso0 < "$previo"
+[ -w "${XDG_RUNTIME_DIR:-/nada}" ] && echo "$total $ocioso" > "$previo"
+lapso=$((total - total0)); [ "$lapso" -gt 0 ] || lapso=1
+cpu=$((100 - 100 * (ocioso - ocioso0) / lapso))
+
+# Memoria
+while read -r clave valor _; do
+    case "$clave" in
+        MemTotal:) mem_total=$valor ;;
+        MemAvailable:) mem_libre=$valor; break ;;
+    esac
+done < /proc/meminfo
+usada=$((mem_total - mem_libre)); mem=$((100 * usada / mem_total))
+
+# Temperatura: primero los sensores del procesador; si no hay, el de la placa
+temp=
+for tipo in 'coretemp k10temp zenpower cpu_thermal' acpitz; do
+    for sensor in /sys/class/hwmon/hwmon*; do
+        read -r nombre 2>/dev/null < "$sensor/name" || continue
+        case " $tipo " in *" $nombre "*) ;; *) continue ;; esac
+        for t in "$sensor"/temp*_input; do
+            read -r grados 2>/dev/null < "$t" && [ "$grados" -gt 0 ] && temp=$((grados / 1000)) && break 3
+        done
+    done
+done
+
+# Ancho fijo para que la barra no se mueva; en rojo lo que está al límite
+dato() { # etiqueta valor unidad límite
+    v=$2; [ "$v" -lt 10 ] && v=" $v"   # espacio del ancho de una cifra
+    [ "$2" -ge "$4" ] && v="<span foreground='#ff7b72'>$v$3</span>" || v="$v$3"
+    printf '%s%s' "$1" "$v"
+}
+printf "<txt><span font_features='tnum'>"
+dato 'CPU ' "$cpu" % 95
+dato '   RAM ' "$mem" % 90
+[ -n "$temp" ] && dato '   ' "$temp" °C 85
+printf '   </span></txt><txtclick>monitor-recursos</txtclick>'
+printf '<tool>Procesador: %s %%\nMemoria: %s de %s MB\nTemperatura: %s\nClic para ver el detalle</tool>\n' \
+    "$cpu" "$((usada / 1024))" "$((mem_total / 1024))" "${temp:-sin sensor}${temp:+ °C}"

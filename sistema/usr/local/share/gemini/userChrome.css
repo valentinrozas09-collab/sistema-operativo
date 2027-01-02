@@ -1,0 +1,6 @@
+/* Solo la página, el botón para volver y la dirección. La dirección queda
+   siempre a la vista: es la única forma de saber en qué sitio se está al abrir
+   un enlace o escribir una contraseña. */
+#TabsToolbar, #PersonalToolbar, #toolbar-menubar { visibility: collapse !important; }
+#nav-bar-customization-target > :not(#back-button, #urlbar-container, #downloads-button),
+#nav-bar > :not(#nav-bar-customization-target) { display: none !important; }

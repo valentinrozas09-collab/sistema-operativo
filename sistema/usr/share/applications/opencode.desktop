@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=OpenCode
+Comment=Asistente de IA para programar; se conecta con la cuenta que elijas
+Exec=xfce4-terminal --title=OpenCode -x asistente opencode
+Icon=opencode
+Categories=Development;
+Keywords=ia;inteligencia;artificial;asistente;código;programar;

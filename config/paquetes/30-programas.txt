@@ -1,0 +1,45 @@
+# Documentos
+libreoffice-writer
+libreoffice-calc
+libreoffice-impress
+libreoffice-gtk3
+libreoffice-l10n-es
+libreoffice-style-colibre
+hunspell-es
+hyphen-es
+atril
+mousepad
+
+# Fotos, música y video
+gthumb
+celluloid
+gstreamer1.0-plugins-good
+gstreamer1.0-plugins-bad
+gstreamer1.0-libav
+
+# Utilidades
+galculator
+file-roller
+7zip
+unzip
+zip
+zstd
+
+# Impresoras y escáner (la mayoría de los equipos actuales no necesita driver)
+cups
+cups-client
+cups-browsed
+cups-filters
+ipp-usb
+printer-driver-all
+system-config-printer
+simple-scan
+sane-airscan
+
+# Tienda de programas
+gnome-software
+gnome-software-plugin-deb
+
+# Español
+language-pack-es
+language-pack-gnome-es

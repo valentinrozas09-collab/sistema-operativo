@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Controladores
+Comment=Placa de video NVIDIA y wifi
+Exec=controladores
+Icon=controladores
+Categories=Settings;System;X-XFCE-SettingsDialog;X-XFCE-SystemSettings;
+Keywords=drivers;nvidia;video;wifi;placa;

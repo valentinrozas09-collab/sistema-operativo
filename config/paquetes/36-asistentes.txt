@@ -1,0 +1,3 @@
+# Los usa OpenCode, que se descarga aparte (construir.sh) con versión fija
+git
+ripgrep

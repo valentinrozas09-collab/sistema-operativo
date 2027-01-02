@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Bienvenida
+Comment=Primeros pasos
+Exec=bienvenida
+Icon=bienvenida
+Categories=Utility;
+Keywords=ayuda;inicio;guía;
