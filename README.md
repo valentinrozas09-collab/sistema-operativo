@@ -80,8 +80,9 @@ Vienen instalados, sin cuenta ni clave: cada persona conecta la suya.
 | **OpenCode** | Asistente para programar, en la terminal | La que elijas, con `/connect` |
 
 Google no ofrece una aplicación de Gemini para Linux: esta ventana es la página
-oficial, abierta con Firefox sin barras y con una sesión separada de la del
-navegador. Alt + ← vuelve a la página anterior.
+oficial, abierta con Firefox y con una sesión separada de la del navegador. Solo
+muestra el botón para volver y la dirección, para saber siempre en qué sitio se
+está antes de escribir una contraseña.
 
 Cada uno puede usar hasta 2 GB de RAM; si lo supera se cierra solo ese programa.
 Conviene una PC con 2 GB o más: con menos andan, pero apoyándose en el
@@ -100,8 +101,9 @@ En la misma ventana está la **luz nocturna**: colores cálidos de 20 a 7 h.
 
 Cuando hay una versión nueva aparece un aviso, como mucho una vez por día. Se
 instala desde **Ajustes → Actualizar Argentum**, con la contraseña, y se
-conservan documentos, programas y preferencias. Antes se guarda un punto para
-volver atrás, si hay lugar en el disco (ocupa casi lo mismo que el sistema).
+conservan documentos, programas y preferencias; lo que hayas desinstalado no
+vuelve. Antes se guarda un punto para volver atrás, si hay lugar en el disco
+(ocupa como el sistema y 1,3 GB más).
 
 Sirve desde la 0.8. Para pasar de una anterior hay que instalar de nuevo.
 

@@ -1,6 +1,10 @@
 # shellcheck shell=bash
-# Copia sistema/ sobre una raíz y reemplaza @NOMBRE@, @ID@, etc. Lo usan
-# construir.sh y aplicar-actualizacion.sh, con config/sistema.conf ya leído.
+# Lo que comparten construir.sh y aplicar-actualizacion.sh, con
+# config/sistema.conf ya leído.
+
+lista_paquetes() { cat "$@" | sed 's/#.*//' | xargs -n1; } # archivos de config/paquetes/
+
+# Copia sistema/ sobre una raíz y reemplaza @NOMBRE@, @ID@, etc.
 copiar_sistema() { # origen raíz
     local origen="$1" raiz="$2" nav_escritorio lista registro
     registro="$raiz/usr/local/share/$ID/archivos"
@@ -18,15 +22,17 @@ copiar_sistema() { # origen raíz
             -e "s|@ZONA_REGION@|${ZONA_HORARIA%%/*}|g" -e "s|@ZONA_CIUDAD@|${ZONA_HORARIA#*/}|g" \
             -e "s|@NAVEGADOR_ESCRITORIO@|$nav_escritorio|g" "$lista/$f"
     done
-    # Lo que era de la versión anterior y ya no existe, se quita
+    # Un archivo en uso (este mismo actualizador) se reemplaza, no se reescribe
+    cp -a --no-preserve=ownership --remove-destination "$lista/." "$raiz/"
+    # Lo que era de la versión anterior y ya no existe, se quita. El orden de las
+    # listas depende del idioma de cada PC: LC_ALL=C lo hace igual en todas.
+    mkdir -p "$(dirname "$registro")"
+    (cd "$lista" && find . -type f | LC_ALL=C sort) > "$registro.nuevo"
     if [ -e "$registro" ]; then
-        (cd "$lista" && find . -type f | sort) | comm -13 - "$registro" | while IFS= read -r f; do
+        LC_ALL=C sort "$registro" | LC_ALL=C comm -13 "$registro.nuevo" - | while IFS= read -r f; do
             rm -f "$raiz/$f"
         done
     fi
-    mkdir -p "$(dirname "$registro")"
-    (cd "$lista" && find . -type f | sort) > "$registro"
-    # Un archivo en uso (este mismo actualizador) se reemplaza, no se reescribe
-    cp -a --no-preserve=ownership --remove-destination "$lista/." "$raiz/"
+    mv "$registro.nuevo" "$registro"
     rm -rf "$lista"
 }

@@ -23,9 +23,11 @@ def paso(mensaje):
 
 
 def guardar_punto():
-    """Punto para volver atrás. Ocupa casi lo mismo que el sistema: si no hay lugar, se sigue sin él."""
+    """Punto para volver atrás. Si no hay lugar, se sigue sin él."""
     disco = shutil.disk_usage("/")
-    if disco.free < disco.used * 1.3:
+    # Ocupa como el sistema y 1,3 GB más (Timeshift copia entero cada archivo
+    # enlazado); el resto es para la actualización misma
+    if disco.free < disco.used * 1.2 + 3e9:
         paso("Sin lugar en el disco para guardar un punto de restauración; se sigue sin él")
         return
     paso("Guardando un punto de restauración (puede tardar varios minutos)")

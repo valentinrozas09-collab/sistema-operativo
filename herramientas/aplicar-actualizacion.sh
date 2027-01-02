@@ -11,10 +11,23 @@ AQUI="$(cd "$(dirname "$0")/.." && pwd)"
 
 # Primero los programas: si falla la descarga, todavía no cambió nada propio
 rm -f "$AQUI"/config/paquetes/*instalador*.txt
-paquetes="$(cat "$AQUI"/config/paquetes/*.txt | sed 's/#.*//' | xargs -n1 | grep -vx casper | xargs)"
-apt-get update
+registro="/usr/local/share/$ID/paquetes"
+todos="$(lista_paquetes "$AQUI"/config/paquetes/*.txt)"
+paquetes="$(lista_paquetes "$AQUI"/config/paquetes/[12]*.txt | grep -vx casper)"   # la base va siempre
+for p in $(lista_paquetes "$AQUI"/config/paquetes/[3-9]*.txt); do
+    # Si ya venía en la versión anterior y no está, la persona lo desinstaló
+    if grep -qsx -- "$p" "$registro" &&
+        [ "$(dpkg-query -W -f '${db:Status-Status}' "$p" 2>/dev/null)" != installed ]; then
+        echo "$p: desinstalado antes, se deja así"
+    else
+        paquetes="$paquetes $p"
+    fi
+done
+# Con espera: al prender la PC suelen estar instalándose las de seguridad
+apt="apt-get -y -o DPkg::Lock::Timeout=600 -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold"
+$apt update
 # shellcheck disable=SC2086
-apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold install $paquetes
+$apt install $paquetes
 
 # Lo que solo sirve para el USB no va en un sistema instalado
 rm -rf "$AQUI"/sistema/etc/{calamares,casper.conf} \
@@ -25,3 +38,4 @@ copiar_sistema "$AQUI/sistema" /
 python3 -I "$AQUI/herramientas/generar-aspecto.py" "$ID"
 env ACTUALIZAR=1 ID="$ID" NOMBRE="$NOMBRE" VERSION="$VERSION" IDIOMA="$IDIOMA" \
     ZONA="$ZONA_HORARIA" TECLADO="$TECLADO" bash "$AQUI/herramientas/configurar-dentro.sh"
+echo "$todos" > "$registro"

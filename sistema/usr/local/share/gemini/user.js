@@ -7,7 +7,7 @@ user_pref("browser.sessionstore.resume_from_crash", false);
 user_pref("browser.startup.couldRestoreSession.count", -1);
 user_pref("browser.aboutwelcome.enabled", false);
 user_pref("browser.shell.checkDefaultBrowser", false);
-// Sin pestañas a la vista, cada enlace va a otra ventana para no perderlo
+// Sin pestañas, cada enlace va a otra ventana para no perderlo
 user_pref("browser.link.open_newwindow", 2);
 user_pref("browser.link.open_newwindow.restriction", 0);
 // Es un solo sitio: alcanza con pocos procesos

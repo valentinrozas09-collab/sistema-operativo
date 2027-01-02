@@ -75,8 +75,6 @@ dentro() {
         DEBIAN_FRONTEND=noninteractive "${extra[@]}" chroot "$RAIZ" "$@"
 }
 
-lista_paquetes() { cat "$AQUI"/config/paquetes/*.txt | sed 's/#.*//' | xargs; }
-
 # --- Etapas ------------------------------------------------------------------
 
 etapa_base() {
@@ -137,7 +135,7 @@ FIN
     dentro apt-get update
     dentro apt-get -y full-upgrade
     # shellcheck disable=SC2046
-    dentro apt-get -y install $(lista_paquetes)
+    dentro apt-get -y install $(lista_paquetes "$AQUI"/config/paquetes/*.txt)
     navegador
     blood
     asistente opencode opencode-linux-x64-baseline "$OPENCODE_VERSION" "$OPENCODE_SUMA"
@@ -218,6 +216,8 @@ etapa_personalizar() {
     aviso "Escritorio y configuración"
     montar
     copiar_sistema "$AQUI/sistema" "$RAIZ"
+    # Para que una actualización sepa qué venía y qué desinstaló la persona
+    lista_paquetes "$AQUI"/config/paquetes/*.txt > "$RAIZ/usr/local/share/$ID/paquetes"
 
     cp "$AQUI/herramientas/generar-aspecto.py" "$RAIZ/tmp/aspecto.py"
     dentro python3 -I /tmp/aspecto.py "$ID"

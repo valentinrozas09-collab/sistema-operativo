@@ -4,5 +4,6 @@ Name=Bienvenida
 Comment=Primeros pasos
 Exec=bienvenida
 Icon=bienvenida
+StartupWMClass=bienvenida
 Categories=Utility;
 Keywords=ayuda;inicio;guía;

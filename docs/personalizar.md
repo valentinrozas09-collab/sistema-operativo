@@ -61,6 +61,9 @@ Los sistemas instalados buscan la última versión publicada en GitHub
 GitHub arma el paquete y lo publica. Se aplica con
 `herramientas/aplicar-actualizacion.sh`: instala los programas que falten de
 `config/paquetes/`, copia `sistema/` y quita los archivos propios que ya no estén.
+Lo que la persona desinstaló no vuelve, salvo lo de `10-base.txt` y
+`20-escritorio.txt`. Para saberlo compara con las listas que cada versión deja en
+`/usr/local/share/argentum/` (`archivos` y `paquetes`; la segunda, desde la 0.8.1).
 No desinstala programas ni actualiza Blood u OpenCode.
 
 La descarga se comprueba con la suma que publica GitHub. Eso detecta archivos

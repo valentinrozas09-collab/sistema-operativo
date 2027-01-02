@@ -174,5 +174,6 @@ fi
 
 # --- Índices ---
 glib-compile-schemas /usr/share/glib-2.0/schemas
+fc-cache -f   # el de las letras se armó antes de copiar la corrección de Sora
 gtk-update-icon-cache -qf /usr/share/icons/hicolor || true
 update-initramfs -u -k all
