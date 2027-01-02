@@ -13,7 +13,8 @@ Después de cualquier cambio se regenera solo la parte afectada:
 | Tope de memoria de los asistentes | `sistema/usr/local/bin/gemini` y `opencode` | `personalizar iso` |
 | Editor y herramientas para programar | `config/paquetes/35-programacion.txt` y `sistema/usr/share/geany/` | `paquetes personalizar iso` |
 | Uso de memoria | `sistema/etc/systemd/zram-generator.conf`, `sistema/etc/sysctl.d/60-memoria.conf` y `sistema/etc/default/earlyoom` | `personalizar iso` |
-| Tonos de azul, grises, íconos, fondos, logo y botones de ventana | `herramientas/generar-aspecto.py` | `personalizar iso` |
+| Tonos de azul, grises, íconos, fondos y botones de ventana | `herramientas/generar-aspecto.py` | `personalizar iso` |
+| Logo | `sistema/usr/local/share/escritorio/`: `logo.svg` (símbolo) y `logo-con-nombre.svg` (arranque e instalador) | `personalizar iso` |
 | Opciones de la ventana Apariencia | `sistema/usr/local/bin/apariencia` (mismos tonos y fondos que el anterior) | `personalizar iso` |
 | Colores del instalador | `sistema/etc/calamares/branding/sistema/` | `personalizar iso` |
 | Colores de la terminal | `xfce4-terminal.xml`, en `sistema/etc/xdg/xdg-escritorio/xfce4/` | `personalizar iso` |

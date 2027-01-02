@@ -71,22 +71,20 @@ os.symlink("noche.png", enlace)
 # --- Logo --------------------------------------------------------------------
 
 
-def logo(azul):
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">'
-            f'<rect x="2" y="2" width="60" height="60" rx="15" fill="{azul}"/>'
-            f'<path d="M15 48L32 15l17 33M23 37h18" fill="none" stroke="{TINTA}" stroke-width="6.5" '
-            'stroke-linecap="round" stroke-linejoin="round"/></svg>')
+def dibujo(nombre):
+    with open(f"/usr/local/share/escritorio/{nombre}.svg", encoding="utf-8") as f:
+        return f.read()
 
 
 iconos = "/usr/share/icons/hicolor/scalable/apps"
-propio = logo(TONOS[PREDETERMINADO])
-texto(f"{iconos}/{ID}.svg", propio)
-texto(f"{iconos}/{ID}-menu.svg", propio)
-png(propio, f"/usr/share/icons/hicolor/256x256/apps/{ID}.png", 256)
+logo, con_nombre = dibujo("logo"), dibujo("logo-con-nombre")
+texto(f"{iconos}/{ID}.svg", logo)
+texto(f"{iconos}/{ID}-menu.svg", logo)
+png(logo, f"/usr/share/icons/hicolor/256x256/apps/{ID}.png", 256)
 
 # Pantalla de arranque: el logo al centro y, debajo, un arco azul que gira
 arranque = f"/usr/share/plymouth/themes/{ID}"
-png(propio, f"{arranque}/watermark.png", 128)
+png(con_nombre, f"{arranque}/watermark.png", 270, 240)
 CUADROS = 30
 for n in range(CUADROS):
     png('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40">'
@@ -95,7 +93,8 @@ for n in range(CUADROS):
         f'<path d="M20 4a16 16 0 0 1 16 16" stroke="{TONOS[PREDETERMINADO]}"/></g></svg>',
         f"{arranque}/throbber-{n + 1:04d}.png", 40)
 if os.path.isdir("/etc/calamares"):       # no está en un sistema ya instalado
-    png(propio, "/etc/calamares/branding/sistema/logo.png", 128)
+    png(logo, "/etc/calamares/branding/sistema/logo.png", 128)
+    png(con_nombre, "/etc/calamares/branding/sistema/logo-con-nombre.png", 270, 240)
 
 # --- Íconos: trazo plateado con un detalle azul ------------------------------
 # nombres separados por espacios: (trazo plateado, detalle azul), en 24 x 24
@@ -187,8 +186,8 @@ for tono, azul in TONOS.items():
     for nombres, trazos in ICONOS.items():
         for nombre in nombres.split():
             texto(f"{base}/scalable/apps/{nombre}.svg", icono(*trazos, azul))
-    texto(f"{base}/scalable/apps/{ID}.svg", logo(azul))
-    texto(f"{base}/scalable/apps/{ID}-menu.svg", logo(azul))
+    texto(f"{base}/scalable/apps/{ID}.svg", logo)
+    texto(f"{base}/scalable/apps/{ID}-menu.svg", logo)
     texto(f"{base}/index.theme", f"""[Icon Theme]
 Name=Escritorio {tono}
 Comment=Trazo plateado con detalles de color
