@@ -1,6 +1,8 @@
 [Desktop Entry]
 Type=Application
 Name=Bienvenida
+# El dock toma el ícono de acá cuando se abre sola
+Icon=bienvenida
 Exec=bienvenida --inicio
 OnlyShowIn=XFCE;
 NoDisplay=true
