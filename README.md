@@ -103,7 +103,8 @@ Cuando hay una versión nueva aparece un aviso, como mucho una vez por día. Se
 instala desde **Ajustes → Actualizar Argentum**, con la contraseña, y se
 conservan documentos, programas y preferencias; lo que hayas desinstalado no
 vuelve. Antes se guarda un punto para volver atrás, si hay lugar en el disco
-(ocupa como el sistema y 1,3 GB más).
+(ocupa como el sistema y 1,3 GB más). Si se corta a mitad de camino, la misma
+ventana la vuelve a ofrecer.
 
 Sirve desde la 0.8. Para pasar de una anterior hay que instalar de nuevo.
 
@@ -117,7 +118,9 @@ Sirve desde la 0.8. Para pasar de una anterior hay que instalar de nuevo.
 ## Más programas
 
 La **Tienda** ofrece los de Ubuntu y los de Flathub. Los de Flathub suelen ser
-más nuevos, pero ocupan más: el primero baja además una base común.
+más nuevos, pero ocupan más: el primero baja además una base común. Se actualizan
+solos una vez por día, salvo con una conexión medida (por ejemplo, la de un
+celular).
 
 ## Atajos útiles
 

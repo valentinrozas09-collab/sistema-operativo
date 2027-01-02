@@ -5,7 +5,13 @@ import re
 import urllib.error
 import urllib.request
 
-INSTALADA = "@VERSION@"
+# Se anota al terminar de instalar: si una actualización queda a medias, este
+# número sigue siendo el anterior (o falta) y se puede volver a intentar.
+try:
+    with open("/usr/local/share/@ID@/version", encoding="utf-8") as f:
+        INSTALADA = f.read().strip()
+except OSError:
+    INSTALADA = "0"
 FUENTE = os.environ.get("FUENTE_VERSIONES", "https://api.github.com/repos/@REPOSITORIO@/releases/latest") \
     if os.geteuid() else "https://api.github.com/repos/@REPOSITORIO@/releases/latest"
 

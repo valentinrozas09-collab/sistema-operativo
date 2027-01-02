@@ -1,0 +1,12 @@
+[Unit]
+Description=Actualiza una vez por día los programas de Flathub
+ConditionPathExists=!/cdrom/casper/filesystem.squashfs
+
+[Timer]
+OnCalendar=daily
+# Si la PC estaba apagada, se hace dentro de los 20 minutos de prenderla
+Persistent=true
+RandomizedDelaySec=20min
+
+[Install]
+WantedBy=timers.target

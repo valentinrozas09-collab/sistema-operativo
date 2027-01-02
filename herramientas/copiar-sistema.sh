@@ -4,6 +4,14 @@
 
 lista_paquetes() { cat "$@" | sed 's/#.*//' | xargs -n1; } # archivos de config/paquetes/
 
+# Deja constancia de la versión completa: la lee versiones.py
+anotar_version() { # raíz
+    local archivo="$1/usr/local/share/$ID/version"
+    echo "$VERSION" > "$archivo.nuevo"
+    sync "$archivo.nuevo"
+    mv "$archivo.nuevo" "$archivo"
+}
+
 # Copia sistema/ sobre una raíz y reemplaza @NOMBRE@, @ID@, etc.
 copiar_sistema() { # origen raíz
     local origen="$1" raiz="$2" nav_escritorio lista registro

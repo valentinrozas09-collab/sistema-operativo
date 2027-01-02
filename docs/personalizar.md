@@ -21,6 +21,7 @@ Después de cualquier cambio se regenera solo la parte afectada:
 | Barra superior, atajos, ventanas | `sistema/etc/xdg/xdg-escritorio/xfce4/` | `personalizar iso` |
 | Cantidad de escritorios | `workspace_count` en `sistema/etc/xdg/xdg-escritorio/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml` | `personalizar iso` |
 | Indicador de la barra y monitor | `sistema/usr/local/bin/recursos-barra` y `monitor-recursos` | `personalizar iso` |
+| Cada cuánto se actualizan los programas de Flathub | `sistema/usr/local/lib/systemd/system/actualizar-flathub.timer` | `personalizar iso` |
 | Nombres en el menú y programas ocultos | `herramientas/configurar-dentro.sh` | `personalizar iso` |
 | Pasos del instalador | `sistema/etc/calamares/` | `personalizar iso` |
 | Menú de arranque del USB | `config/grub-iso.cfg` | `iso` |
@@ -65,6 +66,9 @@ Lo que la persona desinstaló no vuelve, salvo lo de `10-base.txt` y
 `20-escritorio.txt`. Para saberlo compara con las listas que cada versión deja en
 `/usr/local/share/argentum/` (`archivos` y `paquetes`; la segunda, desde la 0.8.1).
 No desinstala programas ni actualiza Blood u OpenCode.
+
+Al final anota la versión en `/usr/local/share/argentum/version`. Si algo falla
+antes, ese número no cambia y la actualización se vuelve a ofrecer.
 
 La descarga se comprueba con la suma que publica GitHub. Eso detecta archivos
 dañados, pero no protege si alguien entra a la cuenta de GitHub: conviene tenerla

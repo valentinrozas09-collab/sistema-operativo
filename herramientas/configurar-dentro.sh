@@ -163,6 +163,11 @@ systemctl set-default graphical.target >/dev/null 2>&1
 echo /usr/sbin/lightdm > /etc/X11/default-display-manager
 fi
 
+# Programas de Flathub al día. Se activa al construir la imagen y en la primera
+# actualización que lo trae (antes de la 0.8.2 no se anotaba la versión); después
+# se respeta si la persona lo desactivó.
+[ -e "/usr/local/share/$ID/version" ] || systemctl enable actualizar-flathub.timer
+
 # Las disqueteras inexistentes que anuncian algunas PC generan demoras y errores
 echo "blacklist floppy" > /etc/modprobe.d/sin-disquetera.conf
 

@@ -225,6 +225,7 @@ etapa_personalizar() {
     dentro env ID="$ID" NOMBRE="$NOMBRE" VERSION="$VERSION" IDIOMA="$IDIOMA" ZONA="$ZONA_HORARIA" \
         TECLADO="$TECLADO" bash /tmp/configurar.sh
     rm -f "$RAIZ/tmp/configurar.sh" "$RAIZ/tmp/aspecto.py"
+    anotar_version "$RAIZ"
 }
 
 etapa_iso() {

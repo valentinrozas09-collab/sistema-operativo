@@ -39,3 +39,6 @@ python3 -I "$AQUI/herramientas/generar-aspecto.py" "$ID"
 env ACTUALIZAR=1 ID="$ID" NOMBRE="$NOMBRE" VERSION="$VERSION" IDIOMA="$IDIOMA" \
     ZONA="$ZONA_HORARIA" TECLADO="$TECLADO" bash "$AQUI/herramientas/configurar-dentro.sh"
 echo "$todos" > "$registro"
+# Lo último, y con todo lo demás ya escrito en el disco: da por hecha la actualización
+sync
+anotar_version /
