@@ -18,6 +18,7 @@ AQUI="$(cd "$(dirname "$0")" && pwd)"
 . "$AQUI/config/sistema.conf"
 # shellcheck source=herramientas/copiar-sistema.sh
 . "$AQUI/herramientas/copiar-sistema.sh"
+comprobar_config
 
 TRABAJO="${TRABAJO:-$AQUI/trabajo}"
 SALIDA="${SALIDA:-$AQUI/salida}"
@@ -296,7 +297,8 @@ etapa_iso() {
 [ $# -gt 0 ] || set -- base paquetes personalizar iso
 for etapa in "$@"; do
     case "$etapa" in
-        base|paquetes|personalizar|iso) "etapa_$etapa" ;;
+        base|paquetes|personalizar|iso) ;;
         *) error "etapa desconocida: $etapa" ;;
     esac
 done
+for etapa in "$@"; do "etapa_$etapa"; done

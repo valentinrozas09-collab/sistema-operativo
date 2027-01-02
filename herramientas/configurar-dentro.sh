@@ -105,6 +105,8 @@ renombrar() {
         {print} /^\[Desktop Entry\]/{print "Name=" n}' \
         "/usr/share/applications/$1.desktop" > "$propios/$1.desktop"
 }
+# Ajusta una copia ya renombrada; si la persona desinstaló el programa, no está
+cambiar() { [ ! -e "$propios/$1.desktop" ] || sed -i "$2" "$propios/$1.desktop"; }
 renombrar thunar "Archivos"
 renombrar org.gnome.Epiphany "Internet"
 renombrar firefox "Internet (Firefox)"
@@ -115,7 +117,7 @@ renombrar xfce-settings-manager "Ajustes"
 renombrar xfce-workspaces-settings "Escritorios"
 renombrar galculator "Calculadora"
 renombrar geany "Programar"
-sed -i "s/^Icon=.*/Icon=applications-development/" "$propios/geany.desktop"
+cambiar geany "s/^Icon=.*/Icon=applications-development/"
 renombrar atril "Lector de PDF"
 renombrar org.xfce.mousepad "Bloc de notas"
 renombrar libreoffice-startcenter "Documentos"
@@ -130,7 +132,7 @@ renombrar xfce4-screenshooter "Captura de pantalla"
 renombrar org.gnome.DejaDup "Copias de seguridad"
 renombrar timeshift-gtk "Volver atrás el sistema"
 renombrar xfce4-clipman "Historial de lo copiado"
-sed -i "s/^Exec=.*/Exec=historial-copiado/" "$propios/xfce4-clipman.desktop"
+cambiar xfce4-clipman "s/^Exec=.*/Exec=historial-copiado/"
 
 # --- Programación ---
 # Blood busca estos programas por su nombre sin versión

@@ -18,7 +18,7 @@ for a in "$@"; do
         *) iso="$a" ;;
     esac
 done
-[ -n "$iso" ] || iso="$(find "$AQUI/salida" -name '*.iso' 2>/dev/null | sort -V | tail -1)"
+[ -n "$iso" ] || iso="$(find "$AQUI/salida" -name '*.iso' 2>/dev/null | sort -V | tail -1 || true)"
 mkdir -p "$(dirname "$disco")"
 [ -e "$disco" ] || qemu-img create -q -f qcow2 "$disco" 25G
 

@@ -54,10 +54,12 @@ class VentanaTarea(Gtk.ApplicationWindow):
             self.boton.grab_focus()
 
     def esperar(self, si):
+        if self.ocupada:
+            GLib.source_remove(self.pulso)
         self.ocupada = si
         self.barra.set_visible(si)
         if si:
-            GLib.timeout_add(120, lambda: self.barra.pulse() or self.ocupada)
+            self.pulso = GLib.timeout_add(120, lambda: self.barra.pulse() or True)
 
     def al_cerrar(self, *_):
         # Cerrar a mitad de camino dejaría el sistema a medio cambiar

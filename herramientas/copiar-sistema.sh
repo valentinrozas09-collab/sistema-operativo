@@ -4,6 +4,16 @@
 
 lista_paquetes() { cat "$@" | sed 's/#.*//' | xargs -n1; } # archivos de config/paquetes/
 
+# Estos valores se insertan en archivos de varios formatos: un "&" los rompería.
+# El actualizador compara versiones por sus números: "1.0-rc1" parecería mayor que "1.0".
+comprobar_config() {
+    case "$NOMBRE$ID$REPOSITORIO$IDIOMA$TECLADO$ZONA_HORARIA" in
+        *[\&\|\<\>\"\\]*) echo "config/sistema.conf: no se pueden usar & | < > \" ni \\" >&2; exit 1 ;;
+    esac
+    [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+)+$ ]] ||
+        { echo "config/sistema.conf: VERSION tiene que ser como 0.9 o 1.0.2, no \"$VERSION\"" >&2; exit 1; }
+}
+
 # Deja constancia de la versión completa: la lee versiones.py
 anotar_version() { # raíz
     local archivo="$1/usr/local/share/$ID/version"
