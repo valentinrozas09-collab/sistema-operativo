@@ -1,5 +1,10 @@
 # Argentum
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="sistema/usr/local/share/escritorio/logo-con-nombre.svg">
+  <img src="docs/logo.svg" alt="Logo de Argentum OS" width="260">
+</picture>
+
 Sistema operativo liviano y fácil de usar para la casa, en español. Se prueba
 desde un USB sin tocar la PC y se instala desde el mismo USB.
 

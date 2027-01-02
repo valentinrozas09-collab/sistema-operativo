@@ -75,8 +75,9 @@ tema="/usr/share/plymouth/themes/$ID"
 cp "$base"/{bullet,capslock,entry,keyboard,keymap-render,lock}.png "$tema/"
 sed -e "s|^ImageDir=.*|ImageDir=$tema|" -e "s|^Name=.*|Name=$NOMBRE|" -e '/^Name\[/d' \
     -e 's/^Background\(Start\|End\)Color=.*/Background\1Color=0x15171b/' \
-    -e 's/^WatermarkVerticalAlignment=.*/WatermarkVerticalAlignment=.42/' \
-    -e 's/^VerticalAlignment=.*/VerticalAlignment=.62/' \
+    -e 's/^WatermarkVerticalAlignment=.*/WatermarkVerticalAlignment=.36/' \
+    -e 's/^\(Dialog\|Title\)VerticalAlignment=.*/\1VerticalAlignment=.76/' \
+    -e 's/^VerticalAlignment=.*/VerticalAlignment=.76/' \
     "$base/spinner.plymouth" > "$tema/$ID.plymouth"
 update-alternatives --quiet --install /usr/share/plymouth/themes/default.plymouth \
     default.plymouth "$tema/$ID.plymouth" 200
@@ -183,4 +184,8 @@ fi
 glib-compile-schemas /usr/share/glib-2.0/schemas
 fc-cache -f   # el de las letras se armó antes de copiar la corrección de Sora
 gtk-update-icon-cache -qf /usr/share/icons/hicolor || true
+# El de programas también es anterior a los nuestros: sin esto el dock no los
+# reconoce. Si justo se está instalando algo, queda pendiente y se hace después.
+dpkg-trigger --by-package=bamfdaemon --no-await /usr/share/applications
+dpkg --triggers-only --pending || true
 update-initramfs -u -k all
